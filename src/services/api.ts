@@ -11,8 +11,7 @@ const api = axios.create({
 
 // Request Interceptor: Attach Access Token if it exists
 api.interceptors.request.use((config) => {
-  // We will store the Access Token in localStorage or memory
-  // (For MVP, localStorage is easiest, though memory is more secure)
+  //store the Access Token in localStorage or memory
   const token = typeof window!== 'undefined'? localStorage.getItem('accessToken') : null;
   
   if (token) {

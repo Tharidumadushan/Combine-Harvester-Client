@@ -43,16 +43,9 @@ export default function LoginPage() {
       toast.success('Login successful!');
 
       // 4. Redirect based on User Role
-      if (role === 'FARMER') {
-        router.push('/dashboard/farmer');
-      } else if (role === 'HARVESTER_OWNER') {
-        router.push('/dashboard/owner');
-      } else if (role === 'SYSTEM_ADMIN') {
-        router.push('/admin');
-      } else {
-        router.push('/');
-      }
-
+      
+        router.push('/dashboard/');
+      
     } catch (error: unknown) {
       console.error(error);
       //const msg = error.response?.data?.message || 'Login failed. Please try again.';
