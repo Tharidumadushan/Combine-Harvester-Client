@@ -1,6 +1,6 @@
 import React from 'react';
-import Header from '../../components/common/Header';
-import Footer from '@/components/common/Footer';
+import Header from '../../components/Common/Header';
+import Footer from '@/components/Common/Footer';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -9,7 +9,7 @@ interface LayoutProps {
 export default function DashboardLayout({ children }: LayoutProps) {
   return (
     <div className="flex flex-col min-h-screen font-sans">
-        <Header/>
+      <Header/>
       <main className="flex-grow bg-slate-50 p-4 md:p-8">
         <div className="max-w-7xl mx-auto">
           {children}

@@ -10,6 +10,7 @@ import {
   Database, 
   Map as MapIcon 
 } from 'lucide-react';
+import { redirect } from 'next/navigation';
 
 interface AdminDashboardProps {
   user: UserResponse;
@@ -134,6 +135,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section>
+        <button>Farmer</button>
+        <button>Machine Owner</button>
       </section>
     </div>
   );

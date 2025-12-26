@@ -2,12 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import api from '@/services/api';
-import { UserResponse } from '@/types/user';
-import FarmerDashboard from '@/components/dashboards/FarmerDashboard';
-import OwnerDashboard from '@/components/dashboards/OwnerDashboard';
-import AdminDashboard from '@/components/dashboards/AdminDashboard';
-
-// Role-specific dashboard components
+import { UserResponse, UserRole } from '@/types/user';
+import FarmerDashboard from '@/components/Dashboards/FarmerDashboard';
+import OwnerDashboard from '@/components/Dashboards/OwnerDashboard';
+import AdminDashboard from '@/components/Dashboards/AdminDashboard';
 
 /**
  * Main Dashboard Entry Point
@@ -23,8 +21,8 @@ export default function DashboardPage() {
       try {
         setLoading(true);
         const response = await api.get<UserResponse>('/users/me');
-        
         setUser(response.data);
+
       } catch (err: unknown) {
         console.error("Dashboard Auth Error:", err);
         setError("Unable to verify session. Please login again.");
@@ -32,11 +30,10 @@ export default function DashboardPage() {
         setLoading(false);
       }
     };
-
     fetchUser();
   }, []);
 
-  // Loading state with a mobile-friendly spinner for the PWA
+  //#region Loading Message
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh]">
@@ -45,8 +42,9 @@ export default function DashboardPage() {
       </div>
     );
   }
+  //#endregion
 
-  // Error state if session recovery/refresh fails
+  //#region Error message for session recovery/refresh fails
   if (error || !user) {
     return (
       <div className="max-w-md mx-auto mt-10 p-6 bg-red-50 border border-red-200 rounded-xl text-center">
@@ -61,10 +59,9 @@ export default function DashboardPage() {
       </div>
     );
   }
+  //#endregion
 
-  
    //* Renders the appropriate dashboard UI based on the user's role.
-  
   switch (user.role) {
     case 'FARMER':
       return <FarmerDashboard user={user}/>
@@ -73,9 +70,7 @@ export default function DashboardPage() {
       return <OwnerDashboard  user={user} />;
     
     case 'SYSTEM_ADMIN':
-      //return <AdminDashboard user={user} />;
-      //return <FarmerDashboard user={user}/>
-      return <OwnerDashboard  user={user} />;
+      return <AdminDashboard user={user} />;
     
     default:
       return (

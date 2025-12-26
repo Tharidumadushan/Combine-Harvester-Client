@@ -1,6 +1,5 @@
-// src/app/login/page.tsx
-'use client'; // Required because this page handles user input (Client Component)
 
+'use client'; // Required because this page handles user input (Client Component)
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import api from '@/services/api'; // Import our helper
@@ -28,23 +27,16 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-    debugger;
-      // 1. Call your Express Backend
       const response = await api.post('/auth/login', formData);
-
-      // 2. Extract data from response
       const { accessToken, role } = response.data;
 
-      // 3. Store Access Token (LocalStorage is simplest for MVP)
-      // The Refresh Token is automatically handled by the browser (HttpOnly cookie)
+      // Store Access Token | The Refresh Token is automatically handled by the browser (HttpOnly cookie)
       localStorage.setItem('accessToken', accessToken);
       localStorage.setItem('userRole', role);
-
       toast.success('Login successful!');
 
-      // 4. Redirect based on User Role
-      
-        router.push('/dashboard/');
+      //Redirect based on User Role
+      router.push('/dashboard/');
       
     } catch (error: unknown) {
       console.error(error);
@@ -56,6 +48,7 @@ export default function LoginPage() {
     }
   };
 
+  //#region Login Page
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
       {/* Toast Notification Container */}
@@ -126,4 +119,6 @@ export default function LoginPage() {
       </div>
     </div>
   );
+  //#endregion
+
 }
