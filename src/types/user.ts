@@ -14,3 +14,13 @@ export interface UserResponse {
   language_preference: string;
   UserProfile: UserProfile;
 }
+
+export interface User {
+  id: string; // UUID [cite: 84]
+  email: string;
+  phone_number: string;
+  role: UserRole;
+  language_preference: 'en' | 'si' | 'ta'; // Supports multi-language [cite: 129, 796]
+  UserProfile: UserProfile;
+  created_at: string;
+}

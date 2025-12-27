@@ -11,6 +11,7 @@ import {
   Info 
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import WeatherWidget from '../Widgets/weather';
 
 interface FarmerDashboardProps {
   user: UserResponse;
@@ -57,8 +58,13 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
 
       {/* Top Row Widgets */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <WeatherWidget city="Colombo" temperature={29} condition="Partly Cloudy" iconUrl="https://openweathermap.org/img/wn/03d@2x.png" />
+        <WeatherWidget city="Colombo" temperature={29} condition="Partly Cloudy" iconUrl="https://openweathermap.org/img/wn/03d@2x.png" />
+        <WeatherWidget city="Colombo" temperature={29} condition="Partly Cloudy" iconUrl="https://openweathermap.org/img/wn/03d@2x.png" />
+        <WeatherWidget city="Colombo" temperature={29} condition="Partly Cloudy" iconUrl="https://openweathermap.org/img/wn/03d@2x.png" />
       </div>
 
+      <hr />
       {/* Middle Row */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
       </div>

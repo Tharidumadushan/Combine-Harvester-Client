@@ -1,0 +1,24 @@
+import { Field } from "@/types/field";
+import { MapIcon } from "lucide-react";
+
+const FieldsSummary = ({ fields }: { fields: Field[] }) => (
+  <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+    <h3 className="font-bold text-gray-800 flex items-center gap-2 mb-4">
+      <MapIcon className="w-5 h-5 text-green-600" /> My Fields
+    </h3>
+    <div className="space-y-3 max-h-40 overflow-y-auto">
+      {fields.map(field => (
+        <div key={field.field_id} className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
+          <div>
+            <p className="text-sm font-bold text-gray-800">{field.field_name}</p>
+            <p className="text-[10px] text-gray-500">{field.calculated_area_acres} Acres</p>
+          </div>
+          <button className="text-xs bg-green-700 text-white px-3 py-1 rounded-md font-bold hover:bg-green-800">
+            Book
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+export default FieldsSummary;
