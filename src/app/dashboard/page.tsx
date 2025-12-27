@@ -6,6 +6,7 @@ import { UserResponse, UserRole } from '@/types/user';
 import FarmerDashboard from '@/components/Dashboards/FarmerDashboard';
 import OwnerDashboard from '@/components/Dashboards/OwnerDashboard';
 import AdminDashboard from '@/components/Dashboards/AdminDashboard';
+import { redirect } from 'next/navigation';
 
 /**
  * Main Dashboard Entry Point
@@ -46,18 +47,7 @@ export default function DashboardPage() {
 
   //#region Error message for session recovery/refresh fails
   if (error || !user) {
-    return (
-      <div className="max-w-md mx-auto mt-10 p-6 bg-red-50 border border-red-200 rounded-xl text-center">
-        <h2 className="text-red-800 font-bold mb-2">Session Expired</h2>
-        <p className="text-red-600 text-sm mb-4">{error}</p>
-        <a 
-          href="/login" 
-          className="inline-block bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition"
-        >
-          Return to Login
-        </a>
-      </div>
-    );
+    redirect('/login');
   }
   //#endregion
 

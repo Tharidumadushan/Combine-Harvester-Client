@@ -8,25 +8,26 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-white border-t border-gray-200 pt-10 pb-6" style={{ 
-          backgroundImage: 'url("/paddy-bg-soft.jpeg")',
-          backgroundPosition: 'center',
+          backgroundImage: 'url("/footer-bg-01.jpeg")',
+          backgroundPosition: 'bottom',
+          backgroundSize:700
         }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* Column 1: Project Info */}
-          <div>
+          {/* <div>
             <h2 className="text-lg font-bold text-green-700 mb-4">
-              Harvester Connect SL
+              Aswenna
             </h2>
             <p className="text-gray-600 text-sm leading-relaxed">
               Optimizing paddy harvesting in Sri Lanka through digital appointment management. 
               Connecting farmers and harvester owners efficiently.
             </p>
-          </div>
+          </div> */}
 
           {/* Column 2: Quick Links */}
-          <div>
+          {/* <div>
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
               Quick Links
             </h3>
@@ -47,10 +48,10 @@ const Footer: React.FC = () => {
                 </Link>
               </li>
             </ul>
-          </div>
+          </div> */}
 
           {/* Column 3: Accessibility & Language */}
-          <div>
+          {/* <div>
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
               Accessibility
             </h3>
@@ -67,11 +68,11 @@ const Footer: React.FC = () => {
                 Designed as a Progressive Web App (PWA) for low-connectivity areas.
               </p>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center">
+        <div className="mt-8 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center m-8">
           <p className="text-xs text-gray-400">
             &copy; {currentYear} V.G.S.T.M Samarasinghe (2023/MIT/066). All rights reserved.
           </p>

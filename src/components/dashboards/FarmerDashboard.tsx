@@ -2,13 +2,14 @@
 
 import React from 'react';
 import { UserResponse } from '@/types/user';
-import { MapPin,Calendar,Search,History,Info,Map,BookText} from 'lucide-react';
+import { Search,Map,BookText} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import WeatherWidget from '../Widgets/weather';
 import ActiveBookingCard from '../Widgets/ActiveBookingCard';
 import FieldsSummary from '../Widgets/FieldsSummary';
 import NotificationsTile from '../Widgets/NotificationsTile';
 import { ActionTile } from '../Common/ActionTile';
+import Header from '../Common/Header';
 
 interface FarmerDashboardProps {
   user: UserResponse;
@@ -16,41 +17,14 @@ interface FarmerDashboardProps {
 
 const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
   const router = useRouter();
-
-  const farmerActions = [
-    {
-      title: 'My Fields',
-      description: 'View or draw new paddy fields on the map for area calculation.',
-      icon: <MapPin className="w-6 h-6 text-green-600" />,
-      link: '/dashboard/fields',
-      color: 'bg-green-50',
-    },
-    {
-      title: 'Book a Harvester',
-      description: 'Search for available machines and check real-time pricing.',
-      icon: <Search className="w-6 h-6 text-blue-600" />,
-      link: '/dashboard/book',
-      color: 'bg-blue-50',
-    },
-    {
-      title: 'Active Bookings',
-      description: 'Track, reschedule, or cancel your current harvester requests.',
-      icon: <Calendar className="w-6 h-6 text-amber-600" />,
-      link: '/dashboard/bookings',
-      color: 'bg-amber-50',
-    },
-    {
-      title: 'History',
-      description: 'View past harvests, receipts, and leave service feedback.',
-      icon: <History className="w-6 h-6 text-gray-600" />,
-      link: '/dashboard/history',
-      color: 'bg-gray-50',
-    },
-  ];
-
+  //flex-grow bg-slate-50 p-4 md:p-8
+  //max-w-7xl mx-auto
 
   return(
     <>
+    <div className='flex-grow bg-slate-50 p-4 md:p-8'>
+      <div className='max-w-7xl mx-auto'>
+        <Header user={user}/>
     <div className='space-y-6' >
       <h1 className="text-3xl font-bold tracking-tight">Farmer Dashboard</h1>
 
@@ -98,6 +72,8 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
                 {/* <NewsWidget /> */}
             </div>
 
+    </div>
+      </div>
     </div>
     </>
   );

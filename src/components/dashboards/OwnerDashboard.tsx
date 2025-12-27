@@ -12,6 +12,7 @@ import {
   Settings 
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Header from '../Common/Header';
 
 interface OwnerDashboardProps {
   user: UserResponse;
@@ -52,7 +53,12 @@ const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ user }) => {
   ];
 
   return (
-    <div className="space-y-8">
+    <>
+    <Header user={user}/>
+    <div className='flex-grow p-4 md:p-8'>
+      <div className='max-w-7xl mx-auto'>
+        
+      <div className="space-y-8">
       {/* Header Section */}
       <section>
         <h1 className="text-2xl font-bold text-gray-900">
@@ -134,6 +140,10 @@ const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ user }) => {
         </div>
       </section>
     </div>
+      </div>
+    </div>
+    
+    </>
   );
 };
 

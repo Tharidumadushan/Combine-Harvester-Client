@@ -1,5 +1,4 @@
 import React from 'react';
-import Header from '../../components/Common/Header';
 import Footer from '@/components/Common/Footer';
 
 interface LayoutProps {
@@ -13,14 +12,12 @@ export default function DashboardLayout({ children }: LayoutProps) {
           backgroundPosition: 'center',
         }
         
+        //flex-grow bg-slate-50 p-4 md:p-8
+        //max-w-7xl mx-auto
   return (
     <div className=" inset-0 -z-10 bg-aswenna-cream" >
-      
-      <Header/>
-      <main className="flex-grow bg-slate-50 p-4 md:p-8" style={style}>
-        <div className="max-w-7xl mx-auto">
+      <main  style={style}>
           {children}
-        </div>
       </main>
       <Footer/>
     </div>
