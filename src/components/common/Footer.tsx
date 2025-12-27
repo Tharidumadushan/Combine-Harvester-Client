@@ -7,7 +7,10 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-gray-200 pt-10 pb-6">
+    <footer className="bg-white border-t border-gray-200 pt-10 pb-6" style={{ 
+          backgroundImage: 'url("/paddy-bg-soft.jpeg")',
+          backgroundPosition: 'center',
+        }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           

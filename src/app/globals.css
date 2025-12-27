@@ -5,12 +5,12 @@
   --foreground: #171717;
 } */
 
-@theme inline {
+/* @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
+} */
 
 /* @media (prefers-color-scheme: dark) {
   :root {
@@ -18,6 +18,21 @@
     --foreground: #ededed;
   }
 } */
+
+/* Define your glassmorphism utility for the widgets here */
+@layer components {
+  .glass-widget {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm rounded-2xl;
+  }
+}
+
+@theme {
+  /* Branding colors based on Aswenna identity */
+  --color-aswenna-green: #2d5a27;
+  --color-aswenna-gold: #e9c46a;
+  --color-aswenna-cream: #fefae0;
+  --color-aswenna-navy: #1a2e44;
+}
 
 body {
   background: var(--background);

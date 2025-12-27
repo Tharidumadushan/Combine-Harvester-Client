@@ -1,5 +1,5 @@
 export interface notification {
-  id: string;
-  text: number;
+  id: number;
+  text: string;
   date: string;
 }
