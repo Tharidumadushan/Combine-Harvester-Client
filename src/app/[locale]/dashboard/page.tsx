@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import api from '@/services/api';
-import { UserResponse, UserRole } from '@/types/user';
+import { UserResponse, UserRole } from '@/types/userData';
 import FarmerDashboard from '@/components/Dashboards/FarmerDashboard';
 import OwnerDashboard from '@/components/Dashboards/OwnerDashboard';
 import AdminDashboard from '@/components/Dashboards/AdminDashboard';
@@ -47,7 +47,7 @@ export default function DashboardPage() {
 
   //#region Error message for session recovery/refresh fails
   if (error || !user) {
-    redirect('/login');
+    redirect('/en/login');
   }
   //#endregion
 

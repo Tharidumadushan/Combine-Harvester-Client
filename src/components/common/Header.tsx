@@ -1,13 +1,10 @@
-'use client';
-import { UserResponse } from '@/types/user';
-import React from 'react';
+import React, { useContext } from 'react';
 import UserMenu from './UserMenu';
+import { useAuth } from '@/context/AuthContext';
 
-interface HeaderProps {
-  user: UserResponse;
-}
 
-const Header: React.FC<HeaderProps> = ({ user }) => {
+const Header: React.FC = () => {
+
   const style = { 
           backgroundImage: 'url("/paddy-bg-soft.jpeg")',
           backgroundSize: 'cover',
@@ -22,7 +19,7 @@ const Header: React.FC<HeaderProps> = ({ user }) => {
       </div>
 
       <div className="flex items-center gap-4">
-        <UserMenu user={user}/>
+        <UserMenu/>
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 import { notification } from "@/types/notification";
-import { UserResponse } from "@/types/user";
+import { UserResponse } from "@/types/userData";
 import { Bell } from "lucide-react";
 
 const  notifications: notification[] = [{

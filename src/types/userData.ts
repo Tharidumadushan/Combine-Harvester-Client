@@ -24,3 +24,28 @@ export interface User {
   UserProfile: UserProfile;
   created_at: string;
 }
+
+export interface Address {
+  address_line1:string;
+  address_line2:string;
+  city:string;
+  state_province:string;
+  postal_code:string;
+  country: string
+}
+
+export interface RegisterFormData {
+  email: string;
+  phone_number: string;
+  password: string;
+  role: UserRole | null;
+  first_name: string;
+  last_name: string;
+  business_name: string;
+  address_line1:string;
+  address_line2:string;
+  city:string;
+  state_province:string;
+  postal_code:string;
+  country: string
+}

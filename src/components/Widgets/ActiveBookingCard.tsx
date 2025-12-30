@@ -1,5 +1,5 @@
 import { Booking } from "@/types/booking";
-import { User, UserResponse } from "@/types/user";
+import { User, UserResponse } from "@/types/userData";
 import { Calendar } from "lucide-react";
 
 // Need to get the booking from DB

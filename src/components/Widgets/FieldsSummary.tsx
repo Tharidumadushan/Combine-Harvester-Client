@@ -1,5 +1,5 @@
 import { Field } from "@/types/field";
-import { UserResponse } from "@/types/user";
+import { UserResponse } from "@/types/userData";
 import { MapIcon } from "lucide-react";
 
 const fields = [{

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { UserResponse } from '@/types/user';
+import { UserResponse } from '@/types/userData';
 import { Search,Map,BookText} from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import WeatherWidget from '../Widgets/weather';
@@ -24,7 +24,6 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
     <>
     <div className='flex-grow bg-slate-50 p-4 md:p-8'>
       <div className='max-w-7xl mx-auto'>
-        <Header user={user}/>
     <div className='space-y-6' >
       <h1 className="text-3xl font-bold tracking-tight">Farmer Dashboard</h1>
 
@@ -45,7 +44,7 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
         description="Draw your field on Google Maps to calculate acreage and save GPS coordinates."
         icon={Map}
         colorClass="bg-green-100 text-green-700"
-        onClick={() => router.push('/dashboard/fields')}
+        onClick={() => router.push('/en/dashboard/fields')}
       />
 
       {/* 2. Harvester Search Tile */}

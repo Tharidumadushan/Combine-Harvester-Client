@@ -1,17 +1,14 @@
-// src/components/common/UserMenu.tsx
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { UserResponse } from '@/types/user';
+import { UserResponse } from '@/types/userData';
 import api from '@/services/api';
 import { User, LogOut, Settings, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
 
-interface UserMenuProps {
-  user: UserResponse;
-}
-
-const UserMenu: React.FC<UserMenuProps> = ({ user }) => {
+const UserMenu: React.FC = () => {
+  const { user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -29,20 +26,23 @@ const UserMenu: React.FC<UserMenuProps> = ({ user }) => {
 
   const handleLogout = async () => {
     try {
-      // 1. Call the backend logout API to invalidate the refresh token 
       await api.post('/auth/logout');
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
-      // 2. Clear local auth data regardless of API success
       localStorage.removeItem('accessToken');
-      // 3. Redirect to login page
       router.push('/login');
     }
   };
 
+  if(!user){
+    return(
+      <></>
+    )
+  }
+
   return (
-    <div className="relative" ref={menuRef}>
+     <div className="relative" ref={menuRef}>
       {/* Trigger: The user profile part provided by you */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
@@ -105,7 +105,7 @@ const UserMenu: React.FC<UserMenuProps> = ({ user }) => {
         </div>
       )}
     </div>
-  );
+    );
 };
 
 export default UserMenu;

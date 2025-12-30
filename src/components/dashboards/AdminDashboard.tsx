@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { UserResponse } from '@/types/user';
+import { UserResponse } from '@/types/userData';
 import { 
   Users, 
   Activity, 
