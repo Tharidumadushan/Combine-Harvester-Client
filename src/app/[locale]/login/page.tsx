@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { useAuth } from '@/context/AuthContext'; // 1. Import the hook
 import LoginForm from './LoginForm';
 import RegisterForm from './RegisterForm';
-import {RegisterFormData, UserRole} from '../../../types/userData'
+import { RegisterFormData, UserRole } from '../../../types/userData'
 
 export default function LoginPage() {
   const router = useRouter();
@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [register, setRegister] = useState(false);
 
   //#region User Registration Part
-  const [registerFormData,setRegisterFormData] = useState<RegisterFormData>({
+  const [registerFormData, setRegisterFormData] = useState<RegisterFormData>({
     email: '',
     phone_number: '',
     password: '',
@@ -31,12 +31,12 @@ export default function LoginPage() {
     country: '',
   });
 
-  const setRole = (role: UserRole | null)=>{
-    setRegisterFormData(prev => ({...prev,role:role}));
+  const setRole = (role: UserRole | null) => {
+    setRegisterFormData(prev => ({ ...prev, role: role }));
   }
 
-   const handleRegChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setRegisterFormData({...registerFormData, [e.target.name]: e.target.value });
+  const handleRegChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setRegisterFormData({ ...registerFormData, [e.target.name]: e.target.value });
   };
 
 
@@ -46,7 +46,7 @@ export default function LoginPage() {
 
     const loginRes = await api.post('/auth/register', loginFormData);
 
-  
+
   }
   //#endregion
 
@@ -59,7 +59,7 @@ export default function LoginPage() {
   });
 
   const handleLogChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setloginFormData({...loginFormData, [e.target.name]: e.target.value });
+    setloginFormData({ ...loginFormData, [e.target.name]: e.target.value });
   };
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
@@ -73,19 +73,20 @@ export default function LoginPage() {
 
       // Step 2: Store token in localStorage for the Axios interceptor
       localStorage.setItem('accessToken', accessToken);
+      //cookieStore.set('isLoggedIn', 'true');
 
       // Step 3: Fetch the full profile to get first_name, last_name, etc.
       // This is crucial for your Header and Dashboard widgets
       const userRes = await api.get('/users/me');
-      
+
       // Step 4: Save the full user object to Context [cite: 124-135]
-      setUser(userRes.data); 
+      setUser(userRes.data);
 
       toast.success('Login successful!');
 
       // Step 5: Redirect - the context now already has the user!
       router.push('/en/dashboard');
-      
+
     } catch (error: unknown) {
       const msg = 'Login failed. Please try again.';
       toast.error(msg);
@@ -109,17 +110,17 @@ export default function LoginPage() {
         </div>
 
         {!register ? (
-          <LoginForm 
-            loading={loading} 
-            loginFormData={loginFormData} 
-            handleChange={handleLogChange} 
-            handleSubmit={handleLoginSubmit} 
+          <LoginForm
+            loading={loading}
+            loginFormData={loginFormData}
+            handleChange={handleLogChange}
+            handleSubmit={handleLoginSubmit}
           />
         ) : (
-          <RegisterForm 
-            loading={loading} 
-            registerFormData={registerFormData} 
-            handleChange={handleRegChange} 
+          <RegisterForm
+            loading={loading}
+            registerFormData={registerFormData}
+            handleChange={handleRegChange}
             handleSubmit={handleRegSubmit}
             setRole={setRole}
           />
@@ -127,8 +128,8 @@ export default function LoginPage() {
 
         <div className="mt-6 text-center text-sm text-gray-500">
           {register ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button 
-            onClick={() => setRegister(!register)} 
+          <button
+            onClick={() => setRegister(!register)}
             className="text-green-600 hover:text-green-700 font-medium"
           >
             {register ? 'Login here' : 'Register here'}

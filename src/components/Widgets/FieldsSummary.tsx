@@ -1,6 +1,8 @@
+import api from "@/services/api";
 import { Field } from "@/types/field";
 import { UserResponse } from "@/types/userData";
 import { MapIcon } from "lucide-react";
+import React, { useEffect, useState } from "react";
 
 const fields = [{
   field_id: 10,
@@ -12,8 +14,26 @@ const fields = [{
   updated_at: '20.30'
 }]
 
-const FieldsSummary = ({ user }: { user: UserResponse }) => (
-  <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+const FieldsSummary:React.FC = () => {
+  const [fields, setFields] = useState<Field[]>([]);
+
+    // Fetch the list of fields for the authenticated farmer 
+    const fetchFields = async () => {
+        try {
+            const response = await api.get<Field[]>('/fields');
+            setFields(response.data);
+        } catch (err: unknown) {
+            console.log(err);
+        } 
+    };
+
+    useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchFields();
+    }, []);
+
+    return(
+      <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
     <h3 className="font-bold text-gray-800 flex items-center gap-2 mb-4">
       <MapIcon className="w-5 h-5 text-green-600" /> My Fields
     </h3>
@@ -31,5 +51,6 @@ const FieldsSummary = ({ user }: { user: UserResponse }) => (
       ))}
     </div>
   </div>
-);
+    )
+;}
 export default FieldsSummary;

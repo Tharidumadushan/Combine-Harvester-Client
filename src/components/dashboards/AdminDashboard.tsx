@@ -10,7 +10,6 @@ import {
   Database, 
   Map as MapIcon 
 } from 'lucide-react';
-import { redirect } from 'next/navigation';
 
 interface AdminDashboardProps {
   user: UserResponse;
@@ -18,7 +17,6 @@ interface AdminDashboardProps {
 
 const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
   // Stats for the overview section
-  console.log(user);
   const stats = [
     { label: 'Active Farmers', value: '1,240', icon: Users, color: 'text-blue-600' },
     { label: 'Harvester Owners', value: '85', icon: Database, color: 'text-green-600' },

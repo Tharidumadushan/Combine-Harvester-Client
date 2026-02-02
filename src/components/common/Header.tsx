@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 const Header: React.FC = () => {
 
   const style = { 
-          backgroundImage: 'url("/paddy-bg-soft.jpeg")',
+          //backgroundImage: 'url("/paddy-bg-soft.jpeg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { UserResponse } from '@/types/userData';
 import api from '@/services/api';
 import { User, LogOut, Settings, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -31,7 +30,8 @@ const UserMenu: React.FC = () => {
       console.error("Logout error:", error);
     } finally {
       localStorage.removeItem('accessToken');
-      router.push('/login');
+      cookieStore.delete('accessToken');
+      router.push('/en/login');
     }
   };
 

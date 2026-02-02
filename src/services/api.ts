@@ -62,7 +62,7 @@ api.interceptors.response.use(
         if (typeof window !== 'undefined') {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('user'); // Also clear user data
-          window.location.href = '/login';
+          window.location.href = '/en/login';
         }
         return Promise.reject(refreshError);
       }

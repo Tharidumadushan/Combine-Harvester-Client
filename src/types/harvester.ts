@@ -8,12 +8,17 @@ export interface HarvesterPricing {
   currency: string; // Default: 'LKR' [cite: 217]
 }
 
+export interface AvailabilityPoint {
+  value: string; // The ISO date string
+  inclusive: boolean;
+}
+
 export interface HarvesterAvailability {
   availability_id: string;
   harvester_id: string;
-  start_time: string;
-  end_time: string;
-  availability_range: string; // TSTZRANGE format from PostgreSQL [cite: 180, 242]
+  // Note: PostgreSQL ranges come back as an array of two objects
+  availability_range: [AvailabilityPoint, AvailabilityPoint]; 
+  created_at?: string;
 }
 
 export interface Harvester {
@@ -21,7 +26,7 @@ export interface Harvester {
   owner_id: string;
   model_name: string;
   description: string;
-  capacity: string; // e.g., "1.5 acres/hr" [cite: 196]
+  capacity: number; // e.g., "1.5 acres/hr"
   is_active: boolean;
   HarvesterPricings?: HarvesterPricing[];
   HarvesterAvailabilities?: HarvesterAvailability[];

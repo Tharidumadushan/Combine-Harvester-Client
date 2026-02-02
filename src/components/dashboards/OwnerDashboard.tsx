@@ -9,10 +9,14 @@ import {
   CheckCircle, 
   XCircle, 
   TrendingUp, 
-  Settings 
+  Settings, 
+  Search,
+  BookText,
+  Map
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Header from '../Common/Header';
+import { ActionTile } from '../Common/ActionTile';
 
 interface OwnerDashboardProps {
   user: UserResponse;
@@ -54,7 +58,6 @@ const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ user }) => {
 
   return (
     <>
-    <Header user={user}/>
     <div className='flex-grow p-4 md:p-8'>
       <div className='max-w-7xl mx-auto'>
         
@@ -69,44 +72,28 @@ const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ user }) => {
         </p>
       </section>
 
-      {/* Summary Stats Overview */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold text-gray-400 uppercase">Active Machines</p>
-          <p className="text-xl font-bold text-gray-900">02</p>
-        </div>
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold text-gray-400 uppercase">Pending Requests</p>
-          <p className="text-xl font-bold text-amber-600">05</p>
-        </div>
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
-          <p className="text-xs font-semibold text-gray-400 uppercase">Monthly Revenue</p>
-          <p className="text-xl font-bold text-green-700">LKR 45,000</p>
-        </div>
-      </div>
+      {/* Middle Row */}
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {/* 1. Field Management Tile */}
+              <ActionTile
+                title="Harvester Management"
+                description="Add Edite and delete your machine details and status"
+                icon={Map}
+                colorClass="bg-green-100 text-green-700"
+                onClick={() => router.push('/en/dashboard/harvesters')}
+              />
 
-      {/* Quick Action Tiles */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {ownerActions.map((action) => (
-          <button
-            key={action.title}
-            onClick={() => router.push(action.link)}
-            className="flex items-start p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md hover:border-green-500 transition-all text-left group"
-          >
-            <div className={`p-3 rounded-xl ${action.color} group-hover:scale-105 transition-transform`}>
-              {action.icon}
+              {/* 3. My Bookings Tile */}
+              <ActionTile
+                title="Manage Bookings"
+                description="Track status (Confirmed/Rejected) and manage your active schedule."
+                icon={BookText}
+                colorClass="bg-amber-100 text-amber-700"
+                onClick={() => router.push('/dashboard/bookings')}
+              />
             </div>
-            <div className="ml-4">
-              <h3 className="text-lg font-bold text-gray-900 group-hover:text-green-700">
-                {action.title}
-              </h3>
-              <p className="text-sm text-gray-500 mt-1">
-                {action.description}
-              </p>
-            </div>
-          </button>
-        ))}
-      </div>
+
+      
 
       {/* Pending Bookings Table (Preview) */}
       <section>
