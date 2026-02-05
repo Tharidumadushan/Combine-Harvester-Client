@@ -3,6 +3,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import "../app/globals.css"
+import { Toaster } from "react-hot-toast";
 // ... other imports
 
 export default async function RootLayout({
@@ -29,6 +30,7 @@ export default async function RootLayout({
         <NextIntlClientProvider >
           <AuthProvider>
             {children}
+            <Toaster position="top-center" reverseOrder={false} />
           </AuthProvider>
         </NextIntlClientProvider>
       </body>

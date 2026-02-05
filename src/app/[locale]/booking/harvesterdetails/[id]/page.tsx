@@ -1,3 +1,5 @@
+import HarvesterDetails from "@/components/Harvester/HarvesterDetails";
+
 export default async function HWDetailsPage({
   params,
 }: {
@@ -6,7 +8,7 @@ export default async function HWDetailsPage({
     const { id } = await params;
     return(
         <>
-        <h1>This is Harvester detail page that users can see the details of {id} harwesters page</h1>
+        <HarvesterDetails HarvesterId={id}/>
         </>
     )
 }

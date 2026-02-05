@@ -31,3 +31,10 @@ export interface Harvester {
   HarvesterPricings?: HarvesterPricing[];
   HarvesterAvailabilities?: HarvesterAvailability[];
 }
+
+export interface AutoSplitParams {
+    is_auto_split?: boolean;
+    split_hours?: number;
+    day_active_start?: string;
+    day_active_end?: string;
+}

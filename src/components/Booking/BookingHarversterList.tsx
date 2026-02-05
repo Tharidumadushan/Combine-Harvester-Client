@@ -109,7 +109,7 @@ const BookingHarvesterList: React.FC = () => {
                                         <Plus className="w-5 h-5" /> view Details
                                     </button>
                                     <button
-                                        onClick={() => router.push('/en/booking/createnew')}
+                                        onClick={() => router.push(`/en/booking/createnew/${Harvester.harvester_id}`)}
                                         className="flex items-center gap-2 bg-aswenna-green text-white px-4 py-2 rounded-xl font-bold hover:bg-aswenna-green/90 transition shadow-sm">
                                         <Book className="w-5 h-5" /> Book Now
                                     </button>

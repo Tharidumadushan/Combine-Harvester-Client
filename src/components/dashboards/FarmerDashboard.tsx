@@ -52,7 +52,7 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
                 description="Filter by District and price to book a machine for your specific time slot."
                 icon={Search}
                 colorClass="bg-blue-100 text-blue-700"
-                onClick={() => router.push('/dashboard/search')}
+                onClick={() => router.push('/en/booking')}
               />
 
               {/* 3. My Bookings Tile */}
@@ -61,7 +61,7 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
                 description="Track status (Confirmed/Rejected) and manage your active schedule."
                 icon={BookText}
                 colorClass="bg-amber-100 text-amber-700"
-                onClick={() => router.push('/dashboard/bookings')}
+                onClick={() => router.push('/en/booking/mybookings')}
               />
             </div>
 
