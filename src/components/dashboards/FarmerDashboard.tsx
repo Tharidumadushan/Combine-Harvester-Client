@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { UserResponse } from '@/types/userData';
 import { Search, Map, BookText } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import WeatherWidget from '../Widgets/weather';
@@ -9,15 +8,12 @@ import ActiveBookingCard from '../Widgets/ActiveBookingCard';
 import FieldsSummary from '../Widgets/FieldsSummary';
 import NotificationsTile from '../Widgets/NotificationsTile';
 import { ActionTile } from '../Common/ActionTile';
+import { useAuth } from '@/context/AuthContext';
 
-interface FarmerDashboardProps {
-  user: UserResponse;
-}
-
-const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
+const FarmerDashboard: React.FC = () => {
   const router = useRouter();
-  //flex-grow bg-slate-50 p-4 md:p-8
-  //max-w-7xl mx-auto
+  const { user } = useAuth();
+  const city = user?.UserProfile?.city;
 
   return (
     <>
@@ -28,10 +24,10 @@ const FarmerDashboard: React.FC<FarmerDashboardProps> = ({ user }) => {
 
             {/* Top Row Widgets */}
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              <WeatherWidget city="Colombo" temperature={29} condition="Partly Cloudy" iconUrl="https://openweathermap.org/img/wn/03d@2x.png" />
-              <ActiveBookingCard user={user} />
+              <WeatherWidget />
+              <ActiveBookingCard />
               <FieldsSummary />
-              <NotificationsTile user={user} />
+              <NotificationsTile/>
             </div>
 
             <hr />
