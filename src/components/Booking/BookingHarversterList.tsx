@@ -2,17 +2,24 @@
 import api from "@/services/api";
 import { Field } from "@/types/field";
 import { Harvester } from "@/types/harvester";
-import { AlertCircle, ArrowLeft, Loader2, MapIcon, Book, Plus,TractorIcon } from "lucide-react";
+import { AlertCircle, ArrowLeft, Loader2, MapIcon, Book, Plus, TractorIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import BookingHarversterListItem from "./BookingHarversterListItem";
 
 const BookingHarvesterList: React.FC = () => {
-
 
     const [Harvesters, setHarvesters] = useState<Harvester[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
+
+    const [search, setSearch] = useState("");
+    const [rateType, setRateType] = useState<string>("ALL");
+    const [maxPrice, setMaxPrice] = useState<number | null>(null);
+    const [selectedDate, setSelectedDate] = useState<string>("");
+    const [showFilters, setShowFilters] = useState(false);
+
 
     // Fetch the list of Harvesters for the authenticated farmer 
     const fetchHarvesters = async () => {
@@ -32,7 +39,32 @@ const BookingHarvesterList: React.FC = () => {
         fetchHarvesters();
     }, []);
 
-    console.log(Harvesters);
+    const filteredHarvesters = Harvesters.filter((harvester) => {
+        const matchesSearch =
+            harvester.model_name.toLowerCase().includes(search.toLowerCase());
+
+        const matchesRate =
+            rateType === "ALL" ||
+            harvester.HarvesterPricings?.some(
+                (p) => p.rate_type === rateType
+            );
+
+        const matchesPrice =
+            !maxPrice ||
+            harvester.HarvesterPricings?.some(
+                (p) => Number(p.price_per_unit) <= maxPrice
+            );
+
+        const matchesDate =
+            !selectedDate ||
+            harvester.HarvesterAvailabilities?.some((a) => {
+                const start = new Date(a.availability_range[0].value);
+                return start.toISOString().split("T")[0] === selectedDate;
+            });
+
+        return matchesSearch && matchesRate && matchesPrice && matchesDate;
+    });
+
 
     //#region  Delete
     const handleDelete = async (fieldId: string) => {
@@ -60,7 +92,7 @@ const BookingHarvesterList: React.FC = () => {
 
     return (
         <div className='flex-grow p-4 md:p-8 bg-[url("/paddy-bg-soft2.jpeg")]'>
-            <div className="max-w-8xl h-140">
+            <div className="max-w-6xl rounded-xl mx-auto p-4 bg-gray- ">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     {/* Header */}
@@ -74,6 +106,76 @@ const BookingHarvesterList: React.FC = () => {
                     </div>
                 </div>
 
+                {/* FILTER PANEL */}
+                <div className="mt-6 bg-white/90 backdrop-blur-md border border-gray-200 rounded-2xl shadow-sm p-4">
+                    <div className="flex justify-between items-center mb-4">
+                        <h2 className="font-bold text-gray-800">Filter Harvesters</h2>
+                        <button
+                            onClick={() => setShowFilters(!showFilters)}
+                            className="text-sm text-aswenna-green font-semibold"
+                        >
+                            {showFilters ? "Hide" : "Show"}
+                        </button>
+                    </div>
+
+                    {showFilters && (
+                        <div className="grid gap-4 md:grid-cols-2">
+
+                            {/* Search */}
+                            <input
+                                type="text"
+                                placeholder="Search by model name..."
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                className="w-full border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-aswenna-green outline-none"
+                            />
+
+                            {/* Rate Type */}
+                            <select
+                                value={rateType}
+                                onChange={(e) => setRateType(e.target.value)}
+                                className="w-full border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-aswenna-green outline-none"
+                            >
+                                <option value="ALL">All Rate Types</option>
+                                <option value="PER_AREA">Per Area</option>
+                                <option value="PER_HOUR">Per Hour</option>
+                            </select>
+
+                            {/* Max Price */}
+                            <input
+                                type="number"
+                                placeholder="Max Price (LKR)"
+                                value={maxPrice || ""}
+                                onChange={(e) => setMaxPrice(Number(e.target.value))}
+                                className="w-full border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-aswenna-green outline-none"
+                            />
+
+                            {/* Date */}
+                            <input
+                                type="date"
+                                value={selectedDate}
+                                onChange={(e) => setSelectedDate(e.target.value)}
+                                className="w-full border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-aswenna-green outline-none"
+                            />
+
+                            {/* Reset Button */}
+                            <button
+                                onClick={() => {
+                                    setSearch("");
+                                    setRateType("ALL");
+                                    setMaxPrice(null);
+                                    setSelectedDate("");
+                                }}
+                                className="col-span-full bg-gray-100 hover:bg-gray-200 text-sm font-semibold py-2 rounded-xl"
+                            >
+                                Reset Filters
+                            </button>
+                        </div>
+                    )}
+                </div>
+
+
+                {/* Show error if have */}
                 {error && (
                     <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl flex items-center gap-3">
                         <AlertCircle className="w-5 h-5" />
@@ -83,47 +185,16 @@ const BookingHarvesterList: React.FC = () => {
 
                 {/* Harvesters List */}
                 <div className="grid gap-4 mt-8">
-                    {Harvesters.length > 0 ? (
-                        Harvesters.map((Harvester) => (
-                            <div
-                                key={Harvester.harvester_id}
-                                className="glass-widget p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-aswenna-green/30 transition-all"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className="p-3 bg-aswenna-green/10 rounded-xl">
-                                        <TractorIcon className="w-16 h-16 text-aswenna-green" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold text-gray-900">{Harvester.model_name}</h3>
-                                        <p className="text-xs text-gray-500">
-                                            Area: <span className="font-bold text-aswenna-navy">{Harvester.description} Acres   |</span>
-                                            <span className="ml-3 font-bold text-aswenna-navy"> {Harvester.capacity} SqM</span>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-2 w-full sm:w-auto">
-                                    <button
-                                        onClick={() => router.push(`/en/booking/harvesterdetails/${Harvester.harvester_id}`)}
-                                        className="flex items-center gap-2 bg-aswenna-green text-white px-4 py-2 rounded-xl font-bold hover:bg-aswenna-green/90 transition shadow-sm">
-                                        <Plus className="w-5 h-5" /> view Details
-                                    </button>
-                                    <button
-                                        onClick={() => router.push(`/en/booking/createnew/${Harvester.harvester_id}`)}
-                                        className="flex items-center gap-2 bg-aswenna-green text-white px-4 py-2 rounded-xl font-bold hover:bg-aswenna-green/90 transition shadow-sm">
-                                        <Book className="w-5 h-5" /> Book Now
-                                    </button>
-                                </div>
-                            </div>
-                        ))
+                    {filteredHarvesters.length > 0 ? (
+                        filteredHarvesters.map((Harvester) => (<BookingHarversterListItem key={Harvester.harvester_id} harvester={Harvester} />))
                     ) : (
                         <div className="text-center py-20 glass-widget">
                             <div className="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <MapIcon className="w-8 h-8 text-gray-300" />
                             </div>
-                            <h3 className="text-lg font-bold text-gray-900">No Harvesters saved yet</h3>
+                            <h3 className="text-lg font-bold text-gray-900">No Harvesters found</h3>
                             <p className="text-sm text-gray-500 max-w-xs mx-auto mt-2">
-                                Once saved your filds are showing here.
+                                Once saved your Harvesters are showing here. or Please reset the Filters
                             </p>
                         </div>
                     )}
