@@ -13,6 +13,7 @@ import {
     ArrowLeft
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import FieldListItem from './FieldListItem';
 
 const FieldList: React.FC = () => {
 
@@ -65,7 +66,7 @@ const FieldList: React.FC = () => {
 
     return (
         <div className='flex-grow p-4 md:p-8 bg-[url("/paddy-bg-soft2.jpeg")]'>
-            <div className="max-w-8xl h-screen">
+            <div className="max-w-2xl  rounded-xl mx-auto p-4 bg-gray- min-h-screen">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     {/* Header */}
@@ -95,40 +96,7 @@ const FieldList: React.FC = () => {
                 {/* Fields List */}
                 <div className="grid gap-4 mt-8">
                     {fields.length > 0 ? (
-                        fields.map((field) => (
-                            <div
-                                key={field.field_id}
-                                className="glass-widget p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-aswenna-green/30 transition-all"
-                            >
-                                <div className="flex items-center gap-4">
-                                    <div className="p-3 bg-aswenna-green/10 rounded-xl">
-                                        <MapIcon className="w-6 h-6 text-aswenna-green" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-bold text-gray-900">{field.field_name}</h3>
-                                        <p className="text-xs text-gray-500">
-                                            Area: <span className="font-bold text-aswenna-navy">{field.calculated_area_acres} Acres   |</span>
-                                            <span className="ml-3 font-bold text-aswenna-navy"> {field.calculated_area_acres * 4046.86} SqM</span>
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className="flex items-center gap-2 w-full sm:w-auto">
-                                    <button
-                                        onClick={() => router.push(`/en/dashboard/fields/edit/${field.field_id}`)}
-                                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium hover:bg-gray-50 transition"
-                                    >
-                                        <Pencil className="w-4 h-4" /> Edit
-                                    </button>
-                                    <button
-                                        onClick={() => handleDelete(field.field_id)}
-                                        className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 border border-red-100 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 transition"
-                                    >
-                                        <Trash2 className="w-4 h-4" /> Delete
-                                    </button>
-                                </div>
-                            </div>
-                        ))
+                        fields.map((field) => (<FieldListItem key={field.field_id} field={field} handleDelete={handleDelete}/>))
                     ) : (
                         <div className="text-center py-20 glass-widget">
                             <div className="bg-gray-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
