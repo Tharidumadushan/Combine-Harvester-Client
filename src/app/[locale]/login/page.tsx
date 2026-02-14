@@ -100,7 +100,6 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[url('/paddy-bg-soft2.jpeg')] p-4">
-      <Toaster position="top-right" />
       <div className="max-w-md w-full bg-white rounded-xl shadow-lg p-10 border border-gray-100">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-40 h-15 rounded-full bg-green-100 text-green-600 mb-4">
