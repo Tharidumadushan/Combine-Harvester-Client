@@ -5,6 +5,7 @@ export interface UserProfile {
   last_name: string;
   business_name: string | null;
   address: string;
+  city: string;
 }
 
 export interface UserResponse {
