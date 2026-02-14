@@ -159,7 +159,7 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
                     </div>
 
                     {/* AVAILABILITY WIDGET (Attractive Timeline Version) */}
-                    <Availability Availabilities={HarvesterData.HarvesterAvailabilities} />
+                    <Availability Availabilities={HarvesterData.HarvesterAvailabilities}/>
 
                 </div>
             </div>
