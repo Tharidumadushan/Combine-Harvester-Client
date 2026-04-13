@@ -1,0 +1,24 @@
+import Footer from '@/components/Common/Footer';
+import Header from '@/components/Common/Header';
+
+
+interface LayoutProps {
+  children: React.ReactNode;
+}
+
+export default function BookingLayout({ children }: LayoutProps) {
+  const style = { 
+          backgroundImage: 'url("/paddy-bg-soft2.jpeg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }
+  return (
+    <div className="min-h-screen flex flex-col bg-aswenna-cream" >
+      <Header/>
+      <main className="flex-grow"  style={style}>
+          {children}
+      </main>
+      <Footer/>
+    </div>
+  );
+}

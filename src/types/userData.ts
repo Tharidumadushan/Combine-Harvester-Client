@@ -16,6 +16,15 @@ export interface UserResponse {
   UserProfile: UserProfile;
 }
 
+export interface UserManagementResponse {
+  user_id:string;
+  email: string;
+  phone_number: string;
+  role: UserRole;
+  language_preference: string;
+  UserProfile: UserProfile;
+}
+
 export interface User {
   id: string; // UUID [cite: 84]
   email: string;
