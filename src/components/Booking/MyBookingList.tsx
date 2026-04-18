@@ -41,8 +41,9 @@ const MyBookingList: React.FC = () => {
     if (loading) return <div className="p-8 text-center">Loading your bookings...</div>;
 
     if (user?.role === 'HARVESTER_OWNER') {
-        return (<>
-            <div className="max-w-2xl bg-gray-50/50 rounded-xl mx-auto p-4 bg-gray- min-h-screen">
+        return (
+        <>
+            <div className="max-w-4xl bg-gray-50/50 rounded-xl mx-auto p-4 ">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     {/* Header */}
                     <div className="flex items-center gap-4">

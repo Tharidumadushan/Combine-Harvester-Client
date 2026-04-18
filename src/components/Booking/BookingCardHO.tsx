@@ -13,6 +13,7 @@ import {
   Banknote,
   Ruler,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface Props {
   booking: BookingWidget;
@@ -22,6 +23,7 @@ interface Props {
 const BookingCardHO: React.FC<Props> = ({ booking , onRefresh }) => {
   const start = new Date(booking.booking_time_range[0].value);
   const end = new Date(booking.booking_time_range[1].value);
+  const Router = useRouter();
 
   const isPending = booking.booking_status === "REQUESTED";
 
@@ -91,7 +93,7 @@ const BookingCardHO: React.FC<Props> = ({ booking , onRefresh }) => {
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         {/* Field (Very Important for Owner) */}
         <div className="flex gap-3 items-start">
@@ -173,6 +175,15 @@ const BookingCardHO: React.FC<Props> = ({ booking , onRefresh }) => {
           </button>
         </div>
       )}
+
+      <div className="mt-6 pt-4 ">
+          <button
+            className="w-full py-3 rounded-xl bg-green-50  font-semibold hover:bg-green-100 transition"
+            onClick={()=>Router.push(`/en/booking/bookingdetails/${booking.booking_id}`)}
+          >
+            View Details
+          </button>
+        </div>
     </div>
   );
 };

@@ -13,9 +13,9 @@ export default function BookingLayout({ children }: LayoutProps) {
           backgroundPosition: 'center',
         }
   return (
-    <div className=" inset-0 -z-10 bg-aswenna-cream" >
+    <div className="min-h-screen flex flex-col bg-aswenna-cream" >
       <Header/>
-      <main  style={style}>
+      <main className="flex-grow"  style={style}>
           {children}
       </main>
       <Footer/>

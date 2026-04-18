@@ -83,7 +83,7 @@ const BookingHarvesterList: React.FC = () => {
     if (loading) {
         return (
             <div className="flex flex-col items-center justify-center max-h-[600px]">
-                <Loader2 className="w-10 h-10 animate-spin text-aswenna-green" />
+                <Loader2 className="w-10 animate-spin text-aswenna-green" />
                 <p className="mt-4 text-gray-500">Retrieving field data...</p>
             </div>
         );
@@ -91,8 +91,8 @@ const BookingHarvesterList: React.FC = () => {
 
 
     return (
-        <div className='flex-grow p-4 md:p-8 bg-[url("/paddy-bg-soft2.jpeg")]'>
-            <div className="max-w-6xl rounded-xl mx-auto p-4 bg-gray- ">
+        <div className='flex-grow p-4 md:p-2 bg-[url("/paddy-bg-soft2.jpeg")]'>
+            <div className="max-w-6xl rounded-xl mx-auto p-4 ">
                 {/* Header Section */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     {/* Header */}
