@@ -15,9 +15,9 @@ export default function DashboardLayout({ children }: LayoutProps) {
         //flex-grow bg-slate-50 p-4 md:p-8
         //max-w-7xl mx-auto
   return (
-    <div className=" inset-0 -z-10 bg-aswenna-cream" >
+    <div className="min-h-screen flex flex-col bg-aswenna-cream" >
       <Header/>
-      <main  style={style}>
+      <main className="flex-grow"  style={style}>
           {children}
       </main>
       <Footer/>
