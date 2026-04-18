@@ -7,7 +7,7 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-gray-200 pt-10 pb-6" style={{ 
+    <footer className="bg-white border-t border-gray-200 pt-3 pb-3" style={{ 
           backgroundImage: 'url("/footer-bg-01.jpeg")',
           backgroundPosition: 'bottom',
           backgroundSize:700

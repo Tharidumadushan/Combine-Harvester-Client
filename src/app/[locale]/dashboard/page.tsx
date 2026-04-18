@@ -54,7 +54,7 @@ export default function DashboardPage() {
    //* Renders the appropriate dashboard UI based on the user's role.
   switch (user.role) {
     case 'FARMER':
-      return <FarmerDashboard user={user}/>
+      return <FarmerDashboard />
     
     case 'HARVESTER_OWNER':
       return <OwnerDashboard  user={user} />;
