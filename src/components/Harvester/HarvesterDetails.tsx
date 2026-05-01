@@ -10,7 +10,8 @@ import {
     Settings, CheckCircle, XCircle,
     Plus, Pencil, Trash2, ChevronLeft,
     ChevronRight, Camera,
-    Book
+    Book,
+    ArrowLeft
 } from "lucide-react";
 import Availability from "./Availability";
 import { useRouter } from "next/navigation";
@@ -58,10 +59,13 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
     return (
         <div className="max-w-6xl mx-auto pb-20 bg-gray-50/50">
             {/* 1. TOP HEADER NAVIGATION (Mobile Friendly) */}
-            <div className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b p-4 flex items-center justify-between">
-                <button className="flex items-center text-aswenna-navy font-semibold gap-1 text-sm">
-                    <ChevronLeft size={20} /> Back
+            <div className="sticky top-0 z-30 backdrop-blur-md  p-4 flex items-center justify-between">
+                <button onClick={() => Router.back()} className="p-2 hover:bg-gray-100 rounded-full transition">
+                    <ArrowLeft className="w-6 h-6" />
                 </button>
+                <h1 className="text-2xl font-bold text-gray-900">
+                            {HarvesterData.model_name}
+                        </h1>
                 <div className="flex items-center gap-2">
                     {HarvesterData.is_active ?
                         <span className="flex items-center gap-1 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold uppercase"><CheckCircle size={10} /> Active</span> :
@@ -100,7 +104,6 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
                     {/* Machine Basic Info */}
                     <div className="bg-white p-6 rounded-2xl border shadow-sm">
                         <div className="flex  justify-between">
-                            <h1 className="text-2xl md:text-3xl font-bold text-aswenna-navy">{HarvesterData.model_name}</h1>
                             <button
                                 onClick={() => Router.push(`/en/booking/createnew/${HarvesterId}`)}
                                 className="flex items-center gap-2 bg-aswenna-green text-white px-4 py-2 rounded-xl font-bold hover:bg-aswenna-green/90 transition shadow-sm">
@@ -159,7 +162,7 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
                     </div>
 
                     {/* AVAILABILITY WIDGET (Attractive Timeline Version) */}
-                    <Availability Availabilities={HarvesterData.HarvesterAvailabilities}/>
+                    <Availability Availabilities={HarvesterData.HarvesterAvailabilities} />
 
                 </div>
             </div>

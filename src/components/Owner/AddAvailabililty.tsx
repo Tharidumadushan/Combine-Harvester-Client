@@ -62,7 +62,7 @@ const AddAvailabilitySlots: React.FC<AddAvailabilitySlotsProps> = ({ HarvesterDa
 
         try {
             const payload = availabilityData;
-            await api.post(`/harvesters/${HarvesterData.harvester_id}/availability`, payload);
+            await api.post(`/harvesters/${HarvesterData.harvester_id}availability`, payload);
 
             toast.success('Availability slot added!');
             toggleAvailabilityForm();

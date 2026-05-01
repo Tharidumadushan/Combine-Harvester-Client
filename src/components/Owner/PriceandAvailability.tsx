@@ -78,6 +78,7 @@ const PriceandAvailability: React.FC<PriceandAvailabilityProps> = ({ HarvesterDa
 
             {/* --- AVAILABILITY SECTION --- */}
             <AddAvailabilitySlots HarvesterData={HarvesterData} onDataChange={onDataChange} />
+            
 
             {/* --- PRICING SECTION --- */}
             <section className="glass-widget p-4 rounded-lg border border-aswenna-green/20 shadow-sm">

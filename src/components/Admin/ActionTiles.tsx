@@ -19,15 +19,15 @@ const ActionTiles: React.FC = () => {
                   description="System Data analysis & Generate reports"
                   icon={Users}
                   colorClass="bg-green-100 text-green-700"
-                  onClick={() => router.push('/en/dashboard/fields')}
+                  onClick={() => router.push('/en/admin/reports')}
                 />
 
                 <ActionTile
-                  title="System Configurations"
+                  title="System Reports"
                   description="Pricing policies, regional settings, and language packs."
                   icon={Settings}
                   colorClass="bg-green-100 text-green-700"
-                  onClick={() => router.push('/en/dashboard/fields')}
+                  onClick={() => router.push('/en/admin/mis')}
                 />
               </div>
             </section>

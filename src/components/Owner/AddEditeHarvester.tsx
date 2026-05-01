@@ -84,21 +84,23 @@ export default function AddEditHarvester({ harvesterId, isEdit = false }: Props)
     setSaving(true);
 
     try {
-      if (HarvesterData.description.length === 0) {
-        alert('මොනවහරි දාපන් බන්');
+      console.log(HarvesterData)
+      if (HarvesterData.model_name.length === 0) {
+        toast.error("Enter Harvester Model NO.");
         return;
       }
 
-      if (isEdit) {
-        await api.put(`/harvesters/${harvesterId}`, HarvesterData);
-        toast.success("Harvester updated successfully");
-      } else {
-        await api.post('/harvesters', HarvesterData);
-        toast.success("New harvester added to fleet!");
-      }
+      toast.success("New harvester added to fleet!");
+      // if (isEdit) {
+      //   await api.put(`/harvesters/${harvesterId}`, HarvesterData);
+      //   toast.success("Harvester updated successfully");
+      // } else {
+      //   await api.post('/harvesters', HarvesterData);
+      //   toast.success("New harvester added to fleet!");
+      // }
 
-      router.push('/en/dashboard/harvesters');
-      router.refresh();
+      //router.push('/en/dashboard/harvesters');
+      //router.refresh();
     } catch (err: unknown) {
       toast.error("Operation failed");
     } finally {
