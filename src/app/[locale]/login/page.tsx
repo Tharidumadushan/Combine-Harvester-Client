@@ -1,12 +1,15 @@
 'use client';
+
 import { useRouter } from 'next/navigation';
 import api from '@/services/api';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import { useState } from 'react';
-import { useAuth } from '@/context/AuthContext'; // 1. Import the hook
+import { useAuth } from '@/context/AuthContext';
 import LoginForm from './LoginForm';
 import RegisterForm from './RegisterForm';
 import { RegisterFormData, UserRole } from '../../../types/userData'
+import { ApiErrorResponse } from '@/types/api';
+import axios from 'axios';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -39,18 +42,40 @@ export default function LoginPage() {
     setRegisterFormData({ ...registerFormData, [e.target.name]: e.target.value });
   };
 
-
+  // ============================================
+  // SEND REGISTER REQUEST
+  // ============================================
   const handleRegSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    const loginRes = await api.post('/auth/register', loginFormData);
+    try {
+      const response = await api.post('/auth/register', registerFormData);
+      console.log('Register Response:', response);
 
+      if (response.status === 201 || response.status === 200) {
+        toast.success(response.data?.message || 'Successfully created the account!');
+        setRegister(false);
+        router.push('/en/login');
+      }
 
-  }
+    } catch (error: unknown) {
+      console.error('Registration Error:', error);
+      // HANDLE SERVER ERRORS
+      if (axios.isAxiosError<ApiErrorResponse>(error)) {
+        console.log(error.response?.data?.message || error.response?.data?.errors);
+        toast.error('Registration failed');
+
+      } else { toast.error('Unexpected error occurred'); }
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
   //#endregion
 
-  //--------------------------------------------------------------------------
+  //-----------------------------------------------------------------------------------------------------------------------
 
   //#region User Login Part
   const [loginFormData, setloginFormData] = useState({
@@ -62,40 +87,42 @@ export default function LoginPage() {
     setloginFormData({ ...loginFormData, [e.target.name]: e.target.value });
   };
 
+   // ============================================
+   // SEND Login REQUEST
+   // ============================================
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      // Step 1: Login to get the Access Token
+      // Login to get the Access Token
       const loginRes = await api.post('/auth/login', loginFormData);
-      const { accessToken } = loginRes.data;
+      if (loginRes.status === 201 || loginRes.status === 200) {
+        const { accessToken } = loginRes.data;
 
-      // Step 2: Store token in localStorage for the Axios interceptor
-      localStorage.setItem('accessToken', accessToken);
-      //cookieStore.set('isLoggedIn', 'true');
-
-      // Step 3: Fetch the full profile to get first_name, last_name, etc.
-      // This is crucial for your Header and Dashboard widgets
-      const userRes = await api.get('/users/me');
-
-      // Step 4: Save the full user object to Context [cite: 124-135]
-      setUser(userRes.data);
-
-      toast.success('Login successful!');
-
-      // Step 5: Redirect - the context now already has the user!
-      router.push('/en/dashboard');
-
+        // Step 2: Store token in localStorage for the Axios interceptor
+        localStorage.setItem('accessToken', accessToken);
+        const userRes = await api.get('/users/me');
+        if (userRes.status === 201 || userRes.status === 200) {
+          setUser(userRes.data);
+          toast.success('Login successful!');
+          router.push('/en/dashboard');
+        }else{
+          toast.error('Unable to get User Details');
+        }
+      }
     } catch (error: unknown) {
-      const msg = 'Login failed. Please try again.';
-      toast.error(msg);
+      console.error('Login Error:', error);
+      if (axios.isAxiosError<ApiErrorResponse>(error)) {
+        console.log(error.response?.data?.message || error.response?.data?.errors);
+        toast.error('Login failed. Please try again.');
+
+      } else { toast.error('Unexpected error occurred'); }
     } finally {
       setLoading(false);
     }
   };
   //#endregion
-
 
 
   return (

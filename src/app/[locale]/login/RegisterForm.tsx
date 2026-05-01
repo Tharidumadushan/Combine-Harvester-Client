@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Loader2, User, Tractor, MapPin, Phone, Mail, Lock } from "lucide-react";
-import { RegisterFormData, UserProfile, UserRole } from "@/types/userData";
+import { RegisterFormData, UserRole } from "@/types/userData";
 
 // Update the interface to include full registration data
 interface RegisterFormProps {
@@ -13,13 +13,98 @@ interface RegisterFormProps {
   setRole: (role: UserRole | null) => void;
 }
 
-const RegisterForm: React.FC<RegisterFormProps> = ({ 
-  loading, 
-  registerFormData, 
-  handleSubmit, 
-  handleChange,
-  setRole 
-}) => {
+const RegisterForm: React.FC<RegisterFormProps> = ({ loading, registerFormData, handleSubmit, handleChange, setRole }) => {
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const numericValue = e.target.value.replace(/\D/g, '').slice(0, 10);
+    handleChange({
+      target: {
+        name: 'phone_number',
+        value: numericValue
+      }
+    } as React.ChangeEvent<HTMLInputElement>);
+  };
+
+  //#region Password Checking
+  const [passwordStrength, setPasswordStrength] = useState(0);
+  const [passwordChecks, setPasswordChecks] = useState({
+    minLength: false,
+    upperCase: false,
+    lowerCase: false,
+    number: false,
+    specialChar: false
+  });
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const password = e.target.value;
+    // PASSWORD RULE CHECKS
+    const checks = {
+      minLength: password.length >= 8,
+      upperCase: /[A-Z]/.test(password),
+      lowerCase: /[a-z]/.test(password),
+      number: /[0-9]/.test(password),
+      specialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+    };
+
+    setPasswordChecks(checks);
+    // CALCULATE PASSWORD STRENGTH
+
+    let strength = 0;
+    Object.values(checks).forEach(value => {
+      if (value) strength += 1;
+    });
+    setPasswordStrength(strength);
+
+    handleChange({
+      target: {
+        name: 'password',
+        value: password
+      }
+    } as React.ChangeEvent<HTMLInputElement>);
+  };
+
+  const getPasswordStrengthColor = () => {
+
+    switch (passwordStrength) {
+
+      case 1:
+      case 2:
+        return 'bg-red-500';
+
+      case 3:
+      case 4:
+        return 'bg-yellow-500';
+
+      case 5:
+        return 'bg-green-500';
+
+      default:
+        return 'bg-gray-300';
+    }
+  };
+
+  const getPasswordStrengthText = () => {
+
+    switch (passwordStrength) {
+
+      case 1:
+      case 2:
+        return 'Weak Password';
+
+      case 3:
+      case 4:
+        return 'Medium Password';
+
+      case 5:
+        return 'Strong Password';
+
+      default:
+        return 'Enter Password';
+    }
+  };
+
+  //#endregion
+
   // If no role is selected yet, show the Role Selection Screen
   if (!registerFormData.role) {
     return (
@@ -58,9 +143,9 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
         <span className="text-xs font-bold text-aswenna-green bg-aswenna-green/10 px-3 py-1 rounded-full uppercase">
           {registerFormData.role.replace('_', ' ')} Registration
         </span>
-        <button 
-          type="button" 
-          onClick={() => setRole(null)} 
+        <button
+          type="button"
+          onClick={() => setRole(null)}
           className="text-xs text-gray-400 hover:underline"
         >
           Change Role
@@ -120,7 +205,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
             type="tel"
             required
             value={registerFormData.phone_number}
-            onChange={handleChange}
+            onChange={handlePhoneChange}
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aswenna-green outline-none"
             placeholder="0712345678"
           />
@@ -227,19 +312,65 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
             </div>
           </div>
         </div>
-        {/* <input
-          name="address"
-          type="text"
-          required
-          value={registerFormData.address}
-          onChange={handleChange}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aswenna-green outline-none min-h-[80px]"
-          placeholder="No. 123, Paddy Road, Anuradhapura"
-        /> */}
       </div>
 
       {/* Password Section */}
       <div>
+
+        <label className="block text-xs font-medium text-gray-700 mb-1 flex items-center gap-2">
+          <Lock size={14} />
+          Password
+        </label>
+
+        <input
+          name="password"
+          type="password"
+          required
+          value={registerFormData.password}
+          onChange={handlePasswordChange}
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aswenna-green outline-none"
+        />
+
+        {/*PASSWORD STRENGTH BAR*/}
+        <div className="mt-2">
+          <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div
+              className={`h-full transition-all duration-300 ${getPasswordStrengthColor()}`}
+              style={{width: `${(passwordStrength / 5) * 100}%`}}
+            />
+          </div>
+          <p className="text-xs mt-1 text-gray-600">
+            {getPasswordStrengthText()}
+          </p>
+        </div>
+
+        {/* PASSWORD REQUIREMENTS*/}
+        <div className="mt-3 text-xs space-y-1">
+
+          <p className={passwordChecks.minLength ? 'text-green-600' : 'text-red-500'}>
+            • Minimum 8 characters
+          </p>
+
+          <p className={passwordChecks.upperCase ? 'text-green-600' : 'text-red-500'}>
+            • At least one uppercase letter
+          </p>
+
+          <p className={passwordChecks.lowerCase ? 'text-green-600' : 'text-red-500'}>
+            • At least one lowercase letter
+          </p>
+
+          <p className={passwordChecks.number ? 'text-green-600' : 'text-red-500'}>
+            • At least one number
+          </p>
+
+          <p className={passwordChecks.specialChar ? 'text-green-600' : 'text-red-500'}>
+            • At least one special character
+          </p>
+
+        </div>
+
+      </div>
+      {/* <div>
         <label className="block text-xs font-medium text-gray-700 mb-1 flex items-center gap-2">
           <Lock size={14} /> Password
         </label>
@@ -250,9 +381,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
           value={registerFormData.password}
           onChange={handleChange}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-aswenna-green outline-none"
-          placeholder="••••••••"
         />
-      </div>
+      </div> */}
 
       <button
         type="submit"
