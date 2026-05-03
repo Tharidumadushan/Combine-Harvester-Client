@@ -9,10 +9,18 @@ import { Field, GeoJSONPolygon } from '@/types/field';
 import PaddyMap from './PaddyMap';
 
 const AddEditeField = ({ fieldId = "", isEdit = false }) => {
-  console.log(fieldId)
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ field_name?: string }>({});
+  const [formData, setFormData] = useState<Field>({
+    field_id: '',
+    farmer_id: '',
+    field_name: '',
+    calculated_area_acres: 0.00,
+    field_polygon: { type: "Polygon" as const, coordinates: [] },
+    created_at: '',
+    updated_at: '',
+  });
 
   const validateFieldName = (value: string) => {
     if (!value.trim()) return "Field name is required";
@@ -24,57 +32,53 @@ const AddEditeField = ({ fieldId = "", isEdit = false }) => {
     setFormData(prevData => ({ ...prevData, calculated_area_acres: areaAcres, field_polygon: geoJson }));
   };
 
-  const [formData, setFormData] = useState<Field>({
-    field_id: '',
-    farmer_id: '',
-    field_name: 'OYYY',
-    calculated_area_acres: 0.00,
-    field_polygon: { type: "Polygon" as const, coordinates: [] },
-    created_at: '',
-    updated_at: '',
-  });
-
   // Fetch the list of fields for the authenticated farmer 
   const fetchFields = async () => {
     try {
       if (isEdit) {
         setLoading(true);
-        const response = await api.get<Field>(`/fields/${fieldId}`);
-        setFormData(response.data);
-        console.log(formData);
+        const response = await api.get(`/fields/${fieldId}`);
+
+        if (response.status === 200) {
+          console.log('API Response:', response.data[0]);
+          const fieldData = response.data[0];
+          setFormData(fieldData);
+          console.log('Loaded Field:', fieldData);
+        }
       }
+
     } catch (err: unknown) {
+      console.log('Error when getting Field data');
       console.log(err);
+
     } finally {
       setLoading(false);
     }
   };
-
 
   useEffect(() => {
     fetchFields();
   }, []);
 
 
-
-  //#region Data Sent
+  //#region Add new Field
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData.field_name.length);
+    console.log(formData);
 
-    if (!formData.field_polygon) {
+    if (formData.field_polygon.coordinates.length < 1) {
       toast.error("Please draw your field on the map first.");
       return;
     }
 
     if (formData.field_name.length < 1) {
-      toast.error("Please draw your field on the map first.");
+      toast.error("Please Enter field name.");
       alert("Please Enter a name");
       return;
     }
 
     if (formData.calculated_area_acres === 0) {
-      alert("Field cannot be 0 Acres");
+      toast.error("Field cannot be 0 Acres");
       return;
     }
 
@@ -115,6 +119,8 @@ const AddEditeField = ({ fieldId = "", isEdit = false }) => {
         {/* Left Side: Form Inputs */}
         <div className="md:col-span-1 space-y-4">
           <div className="glass-widget p-6 space-y-4">
+
+            {/* Field name */}
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-1">
                 Field Name
@@ -127,12 +133,13 @@ const AddEditeField = ({ fieldId = "", isEdit = false }) => {
                   : "border-gray-200 focus:ring-2 focus:ring-aswenna-green"
                   }`}
                 placeholder="e.g., North Paddy Plot A"
-                value={formData.field_name}
+                value={formData.field_name ?? ""}
                 onChange={(e) => {
                   const value = e.target.value;
                   setFormData({ ...formData, field_name: value });
                   setErrors((prev) => ({
-                    ...prev, field_name: validateFieldName(value),
+                    ...prev,
+                    field_name: validateFieldName(value),
                   }));
                 }}
                 maxLength={100}
@@ -145,17 +152,42 @@ const AddEditeField = ({ fieldId = "", isEdit = false }) => {
               )}
             </div>
 
-
+             {/* Main Area Display */}
             <div className="p-4 bg-aswenna-green/5 rounded-xl border border-aswenna-green/10">
-              <label className="block text-xs font-bold text-aswenna-green uppercase mb-1">Calculated Area</label>
+
+              <label className="block text-xs font-bold text-aswenna-green uppercase mb-1">
+                Calculated Area
+              </label>
+
               <div className="flex items-end gap-2">
-                <span className="text-3xl font-black text-aswenna-navy">
-                  {formData.calculated_area_acres}
-                </span>
+                <span className="text-3xl font-black text-aswenna-navy">{Number(formData.calculated_area_acres).toFixed(4)}</span>
                 <span className="text-sm font-bold text-gray-500 mb-1">Acres</span>
               </div>
+
+              {/* Secondary Units */}
+              <div className="mt-2 space-y-1 text-xs text-gray-500">
+
+                {/* Perches */}
+                <p>
+                  {(
+                    Number(formData.calculated_area_acres) * 160
+                  ).toFixed(2)}
+                  {' '}Perches
+                </p>
+
+                {/* Hectares */}
+                <p>
+                  {(
+                    Number(formData.calculated_area_acres) * 0.404686
+                  ).toFixed(4)}
+                  {' '}Hectares
+                </p>
+
+              </div>
+
             </div>
 
+            {/* Submit Button */}
             <button
               type="submit"
               disabled={loading}

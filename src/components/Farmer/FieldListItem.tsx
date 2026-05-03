@@ -1,7 +1,7 @@
 "use client";
 
 import { Field } from "@/types/field";
-import { MapIcon, Pencil, Trash2, Ruler, Calendar } from "lucide-react";
+import { MapPin, Pencil, Trash2, Ruler, Calendar } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface FieldProps {
@@ -13,82 +13,92 @@ const FieldListItem: React.FC<FieldProps> = ({ field, handleDelete }) => {
   const router = useRouter();
 
   const acres = Number(field.calculated_area_acres);
-  const sqm = acres * 4046.86;
+  const sqm = Math.round(acres * 4046.86);
+
 
   return (
-    <div className="glass-widget rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-all">
+    <div className="rounded-2xl overflow-hidden border border-gray-100 bg-white shadow-sm">
 
-      {/* Top Section */}
-      <div className="flex justify-between items-start mb-4">
-        <div className="flex items-center gap-3">
-          <div className="p-3 bg-green-100 rounded-xl">
-            <MapIcon className="w-6 h-6 text-green-600" />
-          </div>
-
-          <div>
-            <h3 className="text-lg font-bold text-gray-800">
-              {field.field_name}
-            </h3>
-            <p className="text-xs text-gray-400">
-              ID: ...{field.field_id.slice(-6)}
-            </p>
-          </div>
+      {/* Header strip — paddy green */}
+      <div className="bg-[#3B6D11] px-4 py-3 flex items-center gap-3">
+        <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+          <MapPin className="w-5 h-5 text-[#EAF3DE]" />
         </div>
+
+        <div className="flex-1 min-w-0">
+          <h3 className="font-serif text-base font-semibold text-[#EAF3DE] leading-tight truncate">
+            {field.field_name}
+          </h3>
+          <p className="text-[11px] text-[#EAF3DE]/60 mt-0.5">
+            Field · ...{field.field_id.slice(-6)}
+          </p>
+        </div>
+
+        <span className="shrink-0 text-[11px] text-[#EAF3DE] bg-white/15 border border-white/25 rounded-full px-2.5 py-0.5">
+          Active
+        </span>
       </div>
 
-      {/* Main Info Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {/* Body */}
+      <div className="p-4">
 
-        {/* Area */}
-        <div className="flex items-start gap-3">
-          <Ruler className="text-amber-600 mt-1" size={20} />
-          <div>
-            <p className="text-xs uppercase text-gray-400 font-semibold">
-              Total Area
+        {/* Stats grid */}
+        <div className="grid grid-cols-2 gap-2.5 mb-4">
+
+          {/* Area */}
+          <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <p className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-gray-400 font-medium mb-1">
+              <Ruler size={10} className="text-amber-600" />
+              Total area
             </p>
-            <p className="text-base font-semibold text-gray-800">
-              {acres.toFixed(3)} Acres
+            <p className="text-lg font-semibold text-gray-900 leading-tight">
+              {acres.toFixed(3)}
             </p>
-            <p className="text-sm text-gray-500">
-              {sqm.toFixed(0)} m²
+            <p className="text-xs text-gray-500">Acres</p>
+            <p className="text-xs text-gray-400">{sqm.toLocaleString()} m²</p>
+          </div>
+
+          {/* Date */}
+          <div className="bg-gray-50 rounded-xl p-3 border border-gray-100">
+            <p className="flex items-center gap-1 text-[10px] uppercase tracking-widest text-gray-400 font-medium mb-1">
+              <Calendar size={10} className="text-blue-500" />
+              Added on
+            </p>
+            <p className="text-lg font-semibold text-gray-900 leading-tight">
+              {new Date(field.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+            </p>
+            <p className="text-xs text-gray-500">
+              {new Date(field.created_at).getFullYear()}
             </p>
           </div>
+
         </div>
 
-        {/* Created Date */}
-        <div className="flex items-start gap-3">
-          <Calendar className="text-blue-600 mt-1" size={20} />
-          <div>
-            <p className="text-xs uppercase text-gray-400 font-semibold">
-              Added On
-            </p>
-            <p className="text-base font-semibold text-gray-800">
-              {new Date(field.created_at).toLocaleDateString()}
-            </p>
-          </div>
+        {/* Divider */}
+        <div className="border-t border-gray-100 mb-4" />
+
+        {/* Actions */}
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={() => router.push(`/en/dashboard/fields/edit/${field.field_id}`)}
+            className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[13px] font-medium
+              bg-[#EAF3DE] text-[#27500A] border border-[#C0DD97]
+              active:opacity-75 transition-opacity"
+          >
+            <Pencil size={13} />
+            Edit field
+          </button>
+
+          <button
+            onClick={() => handleDelete(field.field_id)}
+            className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-[13px] font-medium
+              bg-red-50 text-red-800 border border-red-100
+              active:opacity-75 transition-opacity"
+          >
+            <Trash2 size={13} />
+            Delete
+          </button>
         </div>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="flex flex-col sm:flex-row gap-3 mt-6 pt-4 border-t">
-
-        <button
-          onClick={() =>
-            router.push(`/en/dashboard/fields/edit/${field.field_id}`)
-          }
-          className="flex-1 py-3 rounded-xl border border-gray-200 text-gray-700 font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2"
-        >
-          <Pencil size={16} />
-          Edit
-        </button>
-
-        <button
-          onClick={() => handleDelete(field.field_id)}
-          className="flex-1 py-3 rounded-xl bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition flex items-center justify-center gap-2"
-        >
-          <Trash2 size={16} />
-          Delete
-        </button>
 
       </div>
     </div>

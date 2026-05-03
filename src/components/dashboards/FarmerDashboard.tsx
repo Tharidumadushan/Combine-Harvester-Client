@@ -17,9 +17,9 @@ const FarmerDashboard: React.FC = () => {
 
   return (
     <>
-      <div className='flex-grow bg-slate-50 p-4 md:p-8 bg-[url("/paddy-bg-soft.jpeg")]'>
+      <div className='flex-grow p-4 md:p-8'>
         <div className='max-w-7xl mx-auto '>
-          <div className='space-y-6' >
+          <div className='space-y-4' >
             <h1 className="text-3xl font-bold tracking-tight">Farmer Dashboard</h1>
 
             {/* Top Row Widgets */}

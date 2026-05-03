@@ -7,7 +7,6 @@ export default async function EditFieldPage({
   params: Promise<{ edit:string, id: string }> 
 }) {
   const { id, edit } = await params;
-  console.log(edit)
 
   return (
     <div className="p-6">

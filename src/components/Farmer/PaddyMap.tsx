@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GoogleMap, useJsApiLoader, DrawingManager, Autocomplete } from '@react-google-maps/api';
 import { Loader2, Crosshair, Search, MapPinOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -27,6 +27,107 @@ export default function PaddyMap({ existingPolygon, onFieldUpdate }: PaddyMapPro
     const activePolygonRef = useRef<google.maps.Polygon | null>(null);
     const [hasPolygon, setHasPolygon] = useState(false);
     const searchBoxRef = useRef<google.maps.places.SearchBox | null>(null);
+
+    //#region Load Field in Edite Mode
+    const onLoad = useCallback((map: google.maps.Map) => {
+        mapRef.current = map;
+    }, []);
+
+    useEffect(() => {
+
+        // ============================================
+        // REQUIRE MAP + EXISTING POLYGON
+        // ============================================
+
+        if (
+            !mapRef.current ||
+            !existingPolygon ||
+            existingPolygon.coordinates.length === 0
+        ) {
+            return;
+        }
+
+        // ============================================
+        // REMOVE EXISTING POLYGON IF ALREADY EXISTS
+        // ============================================
+
+        if (activePolygonRef.current) {
+
+            activePolygonRef.current.setMap(null);
+
+            activePolygonRef.current = null;
+        }
+
+        // ============================================
+        // CONVERT GEOJSON → GOOGLE MAPS FORMAT
+        // GeoJSON = [lng, lat]
+        // Google = { lat, lng }
+        // ============================================
+
+        const polygonPath =
+            existingPolygon.coordinates[0]
+                .slice(0, -1) // remove duplicated closing point
+                .map(([lng, lat]) => ({
+                    lat,
+                    lng
+                }));
+
+        // ============================================
+        // CREATE POLYGON
+        // ============================================
+
+        const polygon = new google.maps.Polygon({
+
+            paths: polygonPath,
+
+            fillColor: "#16a34a",
+            fillOpacity: 0.4,
+
+            strokeColor: "#16a34a",
+            strokeWeight: 2,
+
+            editable: true,
+            draggable: true,
+        });
+
+        // ============================================
+        // DISPLAY POLYGON ON MAP
+        // ============================================
+
+        polygon.setMap(mapRef.current);
+
+        // Store reference
+        activePolygonRef.current = polygon;
+
+        requestAnimationFrame(() => {
+            setHasPolygon(true);
+        });
+        // ============================================
+        // AUTO ZOOM TO POLYGON
+        // ============================================
+
+        const bounds = new google.maps.LatLngBounds();
+
+        polygonPath.forEach(coord => {
+            bounds.extend(coord);
+        });
+
+        mapRef.current.fitBounds(bounds);
+
+        // Prevent zooming too close
+        google.maps.event.addListenerOnce(
+            mapRef.current,
+            'bounds_changed',
+            () => {
+
+                if ((mapRef.current?.getZoom() ?? 0) > 18) {
+                    mapRef.current?.setZoom(18);
+                }
+            }
+        );
+
+    }, [existingPolygon]);
+    //#endregion
 
     const onSearchBoxLoad = (ref: google.maps.places.SearchBox) => {
         searchBoxRef.current = ref;
@@ -123,29 +224,32 @@ export default function PaddyMap({ existingPolygon, onFieldUpdate }: PaddyMapPro
 
 
     const handleClearMap = (e?: React.MouseEvent) => {
-        if (e) e.preventDefault(); // Prevent accidental form submission
+        if (e) {
+            e.preventDefault();
+        }
 
-        // 1. Remove the visual polygon from the Google Map instance
+        // REMOVE ACTIVE POLYGON FROM MAP
         if (activePolygonRef.current) {
             activePolygonRef.current.setMap(null);
             activePolygonRef.current = null;
         }
 
-        // 2. Reset the parent state (Aswenna Form)
+        // RESET PARENT FORM STATE
         onFieldUpdate(0, {
-            type: "Polygon" as const,
+            type: "Polygon",
             coordinates: []
         });
 
-        // 3. Update local UI state
+        // RESET LOCAL UI STATE
         setHasPolygon(false);
-        toast.success("Map cleared. You can draw a new field.");
+
+        toast.success(
+            "Map cleared. You can draw a new field."
+        );
     };
 
-    const onLoad = useCallback((map: google.maps.Map) => {
-        mapRef.current = map;
-        // ... (reconstruct existing polygon logic from previous turn)
-    }, [existingPolygon]);
+
+
 
     if (!isLoaded) return <div className="h-full flex items-center justify-center"><Loader2 className="animate-spin" /></div>;
 
@@ -201,23 +305,28 @@ export default function PaddyMap({ existingPolygon, onFieldUpdate }: PaddyMapPro
                     fullscreenControl: true,
                 }}
             >
-                <DrawingManager
-                    options={{
-                        drawingControl: true,
-                        drawingControlOptions: {
-                            position: google.maps.ControlPosition.BOTTOM_CENTER,
-                            drawingModes: [google.maps.drawing.OverlayType.POLYGON],
-                        },
-                        polygonOptions: {
-                            fillColor: "#16a34a",
-                            fillOpacity: 0.4,
-                            strokeColor: "#16a34a",
-                            strokeWeight: 2,
-                            editable: true,
-                        }
-                    }}
-                    onPolygonComplete={p => onPolygonComplete(p)}
-                />
+                {isLoaded && (
+                    <DrawingManager
+                        key="drawing-manager"
+                        options={{
+                            drawingControl: true,
+                            drawingControlOptions: {
+                                position: google.maps.ControlPosition.BOTTOM_CENTER,
+                                drawingModes: [
+                                    google.maps.drawing.OverlayType.POLYGON
+                                ],
+                            },
+                            polygonOptions: {
+                                fillColor: "#16a34a",
+                                fillOpacity: 0.4,
+                                strokeColor: "#16a34a",
+                                strokeWeight: 2,
+                                editable: true,
+                            }
+                        }}
+                        onPolygonComplete={p => onPolygonComplete(p)}
+                    />
+                )}
             </GoogleMap>
         </div>
     );
