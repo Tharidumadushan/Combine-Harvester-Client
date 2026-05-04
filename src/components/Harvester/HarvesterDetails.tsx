@@ -11,10 +11,14 @@ import {
     Plus, Pencil, Trash2, ChevronLeft,
     ChevronRight, Camera,
     Book,
-    ArrowLeft
+    ArrowLeft,
+    LayoutGrid,
+    CreditCard
 } from "lucide-react";
-import Availability from "./Availability";
+import Availability from "./AvailabilityCard";
 import { useRouter } from "next/navigation";
+import HarvesterDetailCard from "./HarvesterDetailCard";
+import PricingCard from "./PricingCard";
 
 interface HarvesterDetailsProps {
     HarvesterId: string;
@@ -60,12 +64,12 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
         <div className="max-w-6xl mx-auto pb-20 bg-gray-50/50">
             {/* 1. TOP HEADER NAVIGATION (Mobile Friendly) */}
             <div className="sticky top-0 z-30 backdrop-blur-md  p-4 flex items-center justify-between">
-                <button onClick={() => Router.back()} className="p-2 hover:bg-gray-100 rounded-full transition">
+                <button onClick={() => Router.push('/en/booking')} className="p-2 hover:bg-gray-100 rounded-full transition">
                     <ArrowLeft className="w-6 h-6" />
                 </button>
                 <h1 className="text-2xl font-bold text-gray-900">
-                            {HarvesterData.model_name}
-                        </h1>
+                    {HarvesterData.model_name}
+                </h1>
                 <div className="flex items-center gap-2">
                     {HarvesterData.is_active ?
                         <span className="flex items-center gap-1 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full font-bold uppercase"><CheckCircle size={10} /> Active</span> :
@@ -76,7 +80,7 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 md:p-6">
 
-                {/* 2. IMAGE GALLERY SECTION (Left Column) */}
+                {/* 2. IMAGE + Details SECTION (Left Column) */}
                 <div className="lg:col-span-7 space-y-4">
                     <div className="relative aspect-video rounded-2xl overflow-hidden bg-aswenna-navy shadow-xl">
                         <img
@@ -102,68 +106,17 @@ const HarvesterDetails: React.FC<HarvesterDetailsProps> = ({ HarvesterId }) => {
                     </div>
 
                     {/* Machine Basic Info */}
-                    <div className="bg-white p-6 rounded-2xl border shadow-sm">
-                        <div className="flex  justify-between">
-                            <button
-                                onClick={() => Router.push(`/en/booking/createnew/${HarvesterId}`)}
-                                className="flex items-center gap-2 bg-aswenna-green text-white px-4 py-2 rounded-xl font-bold hover:bg-aswenna-green/90 transition shadow-sm">
-                                <Book className="w-5 h-5" /> Book Now
-                            </button>
-                        </div>
-                        <p className="text-gray-500 text-sm mt-2 leading-relaxed">{HarvesterData.description}</p>
+                    <HarvesterDetailCard Harvester={HarvesterData} />
 
-
-                        <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t">
-                            <div>
-                                <p className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Capacity</p>
-                                <p className="text-lg font-bold text-aswenna-green">{HarvesterData.capacity} <span className="text-xs text-gray-400">Acres/Day</span></p>
-                            </div>
-                            <div>
-                                <p className="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Machine ID</p>
-                                <p className="text-xs font-mono text-gray-600 truncate">{HarvesterData.harvester_id}</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 {/* 3. SETTINGS & PRICING SECTION (Right Column) */}
                 <div className="lg:col-span-5 space-y-6">
-
                     {/* PRICING WIDGET */}
-                    <div className="bg-white rounded-2xl border shadow-sm overflow-hidden">
-                        <div className="bg-aswenna-green/5 p-4 border-b flex justify-between items-center">
-                            <h2 className="flex items-center gap-2 text-aswenna-navy font-bold text-sm uppercase">
-                                <Banknote size={18} className="text-aswenna-green" /> Pricing Rules
-                            </h2>
-                        </div>
-
-                        <div className="p-4">
-                            {/* Price List */}
-                            <div className="space-y-3">
-                                {HarvesterData.HarvesterPricings?.length ? (
-                                    HarvesterData.HarvesterPricings.map((price) => (
-                                        <div key={price.pricing_id} className="group flex items-center justify-between p-3 rounded-xl border border-gray-100 hover:border-aswenna-green/30 transition-colors">
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-8 h-8 rounded-full bg-aswenna-green/10 flex items-center justify-center text-aswenna-green">
-                                                    <Banknote size={14} />
-                                                </div>
-                                                <div>
-                                                    <p className="text-[10px] font-bold text-gray-400 uppercase leading-none mb-1">{price.rate_type.replace('_', ' ')}</p>
-                                                    <p className="text-sm font-bold text-aswenna-navy">{price.currency} {parseFloat(price.price_per_unit).toLocaleString()}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))
-                                ) : (
-                                    <div className="text-center py-6 text-gray-400 text-xs italic">No pricing models set yet.</div>
-                                )}
-                            </div>
-                        </div>
-                    </div>
+                    <PricingCard HarvesterPricings={HarvesterData.HarvesterPricings} />
 
                     {/* AVAILABILITY WIDGET (Attractive Timeline Version) */}
                     <Availability Availabilities={HarvesterData.HarvesterAvailabilities} />
-
                 </div>
             </div>
         </div>

@@ -5,7 +5,7 @@ import { Harvester } from "@/types/harvester";
 import { AlertCircle, ArrowLeft, Loader2, MapIcon, Pencil, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import BookingHarvesterListItem from "../Booking/BookingHarversterListItem";
+import BookingHarvesterListItem from "../Booking/Common/BookingHarversterListItem";
 import HarvesterListItem from "./HarvesterListItem";
 
 const HarvesterList: React.FC = () => {
