@@ -39,5 +39,4 @@ export interface BookingWidget {
     created_at: string;
     Harvester: Harvester;
     Field:Field;
-
 }

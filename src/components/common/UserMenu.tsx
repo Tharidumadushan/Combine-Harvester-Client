@@ -43,7 +43,7 @@ const UserMenu: React.FC = () => {
 
   return (
      <div className="relative" ref={menuRef}>
-      {/* Trigger: The user profile part provided by you */}
+      {/* Trigger: Open or Close */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-4 hover:bg-black/5 p-1 rounded-xl transition-colors text-left"
@@ -81,13 +81,14 @@ const UserMenu: React.FC = () => {
           
           <div className="p-2">
             <button 
-              onClick={() => router.push('/dashboard/profile')}
+              onClick={() => router.push('/en/account/profile')}
               className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-aswenna-green/10 hover:text-aswenna-green rounded-lg transition-colors"
             >
               <User className="w-4 h-4" /> My Profile
             </button>
+
             <button 
-              onClick={() => router.push('/dashboard/settings')}
+              onClick={() => router.push('/en/account/settings')}
               className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-aswenna-green/10 hover:text-aswenna-green rounded-lg transition-colors"
             >
               <Settings className="w-4 h-4" /> Account Settings

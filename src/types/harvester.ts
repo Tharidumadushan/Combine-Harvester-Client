@@ -21,20 +21,73 @@ export interface HarvesterAvailability {
   created_at?: string;
 }
 
-export interface Harvester {
-  harvester_id: string;
-  owner_id: string;
-  model_name: string;
-  description: string;
-  capacity: number; // e.g., "1.5 acres/hr"
-  is_active: boolean;
-  HarvesterPricings?: HarvesterPricing[];
-  HarvesterAvailabilities?: HarvesterAvailability[];
-}
+// export interface Harvester {
+//   harvester_id: string;
+//   owner_id: string;
+//   model_name: string;
+//   description: string;
+//   capacity: number; // e.g., "1.5 acres/hr"
+//   is_active: boolean;
+//   HarvesterPricings?: HarvesterPricing[];
+//   HarvesterAvailabilities?: HarvesterAvailability[];
+// }
 
 export interface AutoSplitParams {
     is_auto_split?: boolean;
     split_hours?: number;
     day_active_start?: string;
     day_active_end?: string;
+}
+
+export interface Harvester {
+
+  // PRIMARY INFO
+  harvester_id: string;
+  owner_id: string;
+  model_name: string;
+  brand?: string | null;
+  manufacture_year?: number | null;
+  description?: string | null;
+
+  // PERFORMANCE
+  capacity: number;
+  engine_hp?: number | null;
+  fuel_type?: string | null;
+
+  // PostgreSQL DECIMAL values may come as string
+  header_width_feet?: number | string | null;
+  acres_per_hour?: number | string | null;
+  grain_tank_capacity_liters?: number | string | null;
+  machine_weight_kg?: number | string | null;
+
+  // AGRICULTURE SUPPORT
+  supported_crops?: string[] | null;
+  terrain_type?: string | null;
+
+  // SERVICE / BOOKING
+  transport_available?: boolean;
+  operator_included?: boolean;
+  current_district?: string | null;
+  service_radius_km?: number | string | null;
+
+  // MACHINE STATUS
+  engine_working_hours?: number | null;
+  is_active: boolean;
+
+  // CONTACT / MEDIA
+  contact_number?: string | null;
+  thumbnail_url?: string | null;
+
+  // TRUST / REVIEWS
+  average_rating?: number | string | null;
+  completed_jobs?: number | null;
+
+  // TIMESTAMPS
+  created_at?: string;
+  updated_at?: string;
+
+  // ============================================
+
+  HarvesterPricings?: HarvesterPricing[];
+  HarvesterAvailabilities?: HarvesterAvailability[];
 }

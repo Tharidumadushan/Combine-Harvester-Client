@@ -73,13 +73,13 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center m-8">
-          <p className="text-xs text-gray-400">
+          {/* <p className="text-xs text-gray-400">
             &copy; {currentYear} V.G.S.T.M Samarasinghe (2023/MIT/066). All rights reserved.
-          </p>
+          </p> */}
           <div className="mt-4 md:mt-0">
-            <p className="text-xs text-gray-400 italic">
+            {/* <p className="text-xs text-gray-400 italic">
               Supervised by Prof. K. P. Hewagamage - UCSC
-            </p>
+            </p> */}
           </div>
         </div>
       </div>
