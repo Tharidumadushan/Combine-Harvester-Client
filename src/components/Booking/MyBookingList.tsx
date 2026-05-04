@@ -2,12 +2,12 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Booking, BookingWidget } from "@/types/booking";
-import BookingCard from "./BookingCardFM";
+import BookingCard from "./Common/BookingCardFM";
 import api from "@/services/api";
 import toast from "react-hot-toast";
 import { useAuth } from "@/context/AuthContext";
-import BookingCardFM from "./BookingCardFM";
-import BookingCardHO from "./BookingCardHO";
+import BookingCardFM from "./Common/BookingCardFM";
+import BookingCardHO from "./Common/BookingCardHO";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from 'next/navigation';
 

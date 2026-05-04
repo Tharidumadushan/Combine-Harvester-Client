@@ -4,11 +4,12 @@ export default async function HWDetailsPage({
   params,
 }: {
   params: Promise<{ id: string }>;
-}){
-    const { id } = await params;
-    return(
-        <>
-        <HarvesterDetails HarvesterId={id}/>
-        </>
-    )
+}) {
+
+  // unwrap params
+  const { id } = await params;
+
+  return (
+    <HarvesterDetails HarvesterId={id} />
+  );
 }

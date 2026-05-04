@@ -1,4 +1,4 @@
-import CreateNewBooking from "@/components/Booking/CreateNewBooking";
+import CreateNewBooking from "@/components/Booking/CreateBooking/CreateNewBooking";
 
 export default async function CreateBookingPage({
   params,

@@ -90,7 +90,7 @@ const BookingHarvesterListItem: React.FC<Props> = ({ harvester }) => {
                         <Tractor size={18} className="text-amber-600 mt-1" />
                         <div>
                             <p className="text-xs text-gray-400 uppercase font-semibold">
-                                Capacity
+                                Capacity  ac/Hr
                             </p>
                             <p className="font-semibold text-gray-800">
                                 {harvester.capacity}
@@ -120,9 +120,7 @@ const BookingHarvesterListItem: React.FC<Props> = ({ harvester }) => {
                 <div className="flex flex-col sm:flex-row gap-3 pt-3 border-t">
 
                     <button
-                        onClick={() =>
-                            router.push(`/en/booking/harvesterdetails/${harvester.harvester_id}`)
-                        }
+                        onClick={() =>router.push(`/en/booking/harvesterdetails/${harvester.harvester_id}`)}
                         className="flex-1 border border-gray-200 py-3 rounded-xl font-semibold hover:bg-gray-50 transition"
                     >
                         View Details

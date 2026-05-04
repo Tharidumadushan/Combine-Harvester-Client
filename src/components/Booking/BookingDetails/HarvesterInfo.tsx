@@ -1,5 +1,4 @@
 import { Harvester } from "@/types/harvester"
-import { Tractor } from "lucide-react"
 
 interface Props {
     Harvester: Harvester
