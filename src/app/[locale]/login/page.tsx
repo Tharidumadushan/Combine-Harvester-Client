@@ -64,7 +64,7 @@ export default function LoginPage() {
       // HANDLE SERVER ERRORS
       if (axios.isAxiosError<ApiErrorResponse>(error)) {
         console.log(error.response?.data?.message || error.response?.data?.errors);
-        toast.error('Registration failed');
+        toast.error(error.response?.data?.message ||'Registration failed');
 
       } else { toast.error('Unexpected error occurred'); }
 
