@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation';
 import { User } from "@/types/userData"
 import { Activity, BookText, Database, Map, Search, ShieldAlert, Users } from "lucide-react";
-import { ActionTile } from '../Common/ActionTile';
+import { ActionTile } from '../Dashboards/Common/ActionTile';
 
 interface Props {
     user: User

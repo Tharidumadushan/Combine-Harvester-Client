@@ -1,11 +1,44 @@
 {
-  "Auth": {
-    "login": "ඇතුළු වන්න",
-    "register": "ලියාපදිංචි වන්න",
-    "welcome": "අස්වැන්න වෙත සාදරයෙන් පිළිගනිමු"
+  "common": {
+    "save": "සුරකින්න",
+    "cancel": "අවලංගු කරන්න",
+    "loading": "පූරණය වෙමින්...",
+    "back": "ආපසු"
   },
-  "Dashboard": {
-    "myFields": "මගේ කුඹුරු ඉඩම්",
-    "bookNow": "දැන් වෙන්කරවා ගන්න"
+  "dashboard": {
+    "greeting_morning": "සුභ උදෑසනක්",
+    "greeting_afternoon": "සුභ දහවලක්",
+    "greeting_evening": "සුභ සන්ධ්‍යාවක්",
+    "my_fields": "මගේ කුඹුරු",
+    "my_bookings": "මගේ වෙන්කිරීම්",
+    "find_harvesters": "කොල්ලකරුවන් සොයන්න",
+    "upcoming_schedule": "ඉදිරි කාලසටහන",
+    "field_conditions": "කෙත් තත්ත්වය",
+    "quick_actions": "ඉක්මන් ක්‍රියා"
+  },
+  "fields": {
+    "title": "මගේ කුඹුරු",
+    "total_area": "මුළු ප්‍රදේශය",
+    "add_field": "කුඹුරක් එකතු කරන්න",
+    "no_fields": "කුඹුරු නොමැත"
+  },
+  "booking": {
+    "status_requested": "ඉල්ලා ඇත",
+    "status_confirmed": "තහවුරු කළා",
+    "status_in_progress": "ක්‍රියාත්මකයි",
+    "status_completed": "සම්පූර්ණයි",
+    "status_rejected": "ප්‍රතික්ෂේප කළා",
+    "status_cancelled": "අවලංගු කළා"
+  },
+  "profile": {
+    "title": "පැතිකඩ",
+    "edit": "සංස්කරණය",
+    "security": "ආරක්ෂාව",
+    "first_name": "මුල් නම",
+    "last_name": "වාසගම",
+    "email": "විද්‍යුත් ලිපිනය",
+    "phone": "දුරකථන අංකය",
+    "city": "නගරය",
+    "save_changes": "වෙනස්කම් සුරකින්න"
   }
 }

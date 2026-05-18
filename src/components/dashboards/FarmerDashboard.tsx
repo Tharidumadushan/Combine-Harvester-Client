@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   Map, Search, BookText, User,
   MapPin, LayoutGrid, CalendarDays, AlertTriangle,
@@ -34,6 +35,8 @@ const DEFAULT_STATS: FarmerStats = {
 
 
 const FarmerDashboard: React.FC = () => {
+  const t  = useTranslations('dashboard');
+  const tc = useTranslations('common');
   const router      = useRouter();
   const { user }    = useAuth();
 
@@ -46,9 +49,9 @@ const FarmerDashboard: React.FC = () => {
 
   const hour = new Date().getHours();
   const greeting =
-    hour < 12 ? 'Good morning' :
-    hour < 17 ? 'Good afternoon' :
-    'Good evening';
+    hour < 12 ? t('greeting_morning') :
+    hour < 17 ? t('greeting_afternoon') :
+                t('greeting_evening');
 
   // ── Fetch farmer dashboard stats ────────────────────────────────────────────
   useEffect(() => {

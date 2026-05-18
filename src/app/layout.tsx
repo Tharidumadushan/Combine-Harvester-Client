@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import "../app/globals.css"
 import { Toaster } from "react-hot-toast";
-// ... other imports
+import { LocaleSync } from "@/components/Dashboards/Common/LocaleSync";
 
 export default async function RootLayout({
   children,
@@ -16,6 +16,7 @@ export default async function RootLayout({
   
   // 1. Define supported locales again for a quick safety check
   const locales = ['en', 'si'];
+  console.log(locale)
   if (!locales.includes(locale)) {
     // Return a plain error or a basic div instead of notFound()
     //return <html><body><h1>Invalid Locale</h1></body></html>;
@@ -27,8 +28,9 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body className="antialiased">
-        <NextIntlClientProvider >
+        <NextIntlClientProvider  messages={messages}>
           <AuthProvider>
+            <LocaleSync />
             {children}
             <Toaster position="top-center" reverseOrder={false} />
           </AuthProvider>

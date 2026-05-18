@@ -1,11 +1,44 @@
 {
-  "Auth": {
-    "login": "Login",
-    "register": "Register",
-    "welcome": "Welcome to Aswenna"
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "back": "Back"
   },
-  "Dashboard": {
-    "myFields": "My Paddy Fields",
-    "bookNow": "Book Now"
+  "dashboard": {
+    "greeting_morning": "Good morning",
+    "greeting_afternoon": "Good afternoon",
+    "greeting_evening": "Good evening",
+    "my_fields": "My fields",
+    "my_bookings": "My bookings",
+    "find_harvesters": "Find harvesters",
+    "upcoming_schedule": "Upcoming schedule",
+    "field_conditions": "Field conditions",
+    "quick_actions": "Quick actions"
+  },
+  "fields": {
+    "title": "My fields",
+    "total_area": "Total area",
+    "add_field": "Add field",
+    "no_fields": "No fields yet"
+  },
+  "booking": {
+    "status_requested": "Requested",
+    "status_confirmed": "Confirmed",
+    "status_in_progress": "In progress",
+    "status_completed": "Completed",
+    "status_rejected": "Rejected",
+    "status_cancelled": "Cancelled"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit info",
+    "security": "Security",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "email": "Email address",
+    "phone": "Phone number",
+    "city": "City",
+    "save_changes": "Save changes"
   }
 }

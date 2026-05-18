@@ -3,7 +3,7 @@
 import React from 'react';
 import { UserResponse } from '@/types/userData';
 import {Users,ShieldAlert, Map as MapIcon, BookText, Search,Map} from 'lucide-react';
-import { ActionTile } from '../Common/ActionTile';
+import { ActionTile } from './Common/ActionTile';
 import { useRouter } from 'next/navigation';
 import TopWidgets from '../Admin/TopWidgets';
 import ActionTiles from '../Admin/ActionTiles';

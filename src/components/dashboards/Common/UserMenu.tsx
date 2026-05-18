@@ -5,6 +5,7 @@ import api from '@/services/api';
 import { User, LogOut, Settings, ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 const UserMenu: React.FC = () => {
   const { user } = useAuth();
@@ -87,12 +88,14 @@ const UserMenu: React.FC = () => {
               <User className="w-4 h-4" /> My Profile
             </button>
 
-            <button 
+            <LanguageSwitcher/>
+
+            {/* <button 
               onClick={() => router.push('/en/account/settings')}
               className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-aswenna-green/10 hover:text-aswenna-green rounded-lg transition-colors"
             >
               <Settings className="w-4 h-4" /> Account Settings
-            </button>
+            </button> */}
           </div>
 
           <div className="p-2 border-t border-gray-100">
