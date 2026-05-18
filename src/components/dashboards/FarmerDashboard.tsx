@@ -218,7 +218,7 @@ const FarmerDashboard: React.FC = () => {
               icon={<User size={16} className="text-gray-500" />}
               label="Profile"
               sub="Account settings"
-              onClick={() => router.push('/en/profile')}
+              onClick={() => router.push('/en/account/profile')}
             />
           </div>
         </div>
