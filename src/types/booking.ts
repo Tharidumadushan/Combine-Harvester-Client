@@ -8,7 +8,9 @@ export type BookingStatus =
   | 'CANCELLED_BY_FARMER'
   | 'CANCELLED_BY_OWNER'
   | 'IN_PROGRESS'
-  | 'COMPLETED'; 
+  | 'COMPLETED'
+  | 'CANCELLATION_REQUESTED'
+  | 'CANCELLATION_APPROVED'; 
 
 interface BookingTime {
     value: string;

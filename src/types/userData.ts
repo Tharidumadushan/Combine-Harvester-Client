@@ -1,11 +1,18 @@
 export type UserRole = 'FARMER' | 'HARVESTER_OWNER' | 'SYSTEM_ADMIN';
 
 export interface UserProfile {
-  first_name: string;
-  last_name: string;
-  business_name: string | null;
-  address: string;
-  city: string;
+  first_name:          string;
+  last_name:           string;
+  email:               string;
+  phone_number:        string;
+  business_name:       string;
+  language_preference: string;
+  address_line1:   string;
+  address_line2:   string;
+  city:            string;
+  state_province:  string;
+  postal_code:     string;
+  country:         string;
 }
 
 export interface UserResponse {

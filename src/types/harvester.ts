@@ -1,3 +1,5 @@
+import { Booking } from "./booking";
+
 export type RateType = 'PER_AREA' | 'PER_HOUR'; // Supported pricing models [cite: 215, 743]
 
 export interface HarvesterPricing {
@@ -14,6 +16,7 @@ export interface AvailabilityPoint {
 }
 
 export interface HarvesterAvailability {
+  active: boolean;
   availability_id: string;
   harvester_id: string;
   // Note: PostgreSQL ranges come back as an array of two objects
@@ -21,16 +24,16 @@ export interface HarvesterAvailability {
   created_at?: string;
 }
 
-// export interface Harvester {
-//   harvester_id: string;
-//   owner_id: string;
-//   model_name: string;
-//   description: string;
-//   capacity: number; // e.g., "1.5 acres/hr"
-//   is_active: boolean;
-//   HarvesterPricings?: HarvesterPricing[];
-//   HarvesterAvailabilities?: HarvesterAvailability[];
-// }
+// To ge the booking data of the slots in Available slot module
+export interface HarvesterAvailability2 {
+  availability_id:    string;
+  harvester_id:       string;
+  availability_range: [AvailabilityPoint, AvailabilityPoint];
+  created_at?:        string;
+  active?:            boolean;
+  Bookings?:          Booking[]; // ← add this
+}
+
 
 export interface AutoSplitParams {
     is_auto_split?: boolean;
@@ -42,6 +45,7 @@ export interface AutoSplitParams {
 export interface Harvester {
 
   // PRIMARY INFO
+  harvester_name: string;
   harvester_id: string;
   owner_id: string;
   model_name: string;
