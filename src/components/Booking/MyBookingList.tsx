@@ -5,10 +5,10 @@ import { BookingWidget } from "@/types/booking";
 import api from "@/services/api";
 import toast from "react-hot-toast";
 import { useAuth } from "@/context/AuthContext";
-import BookingCardFM from "./Common/BookingCardFM";
-import BookingCardHO from "./Common/BookingCardHO";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from 'next/navigation';
+import BookingCardFM from "./BookingCardFM/BookingCardFM";
+import BookingCardHO from "./BookingCardHO/BookingCardHO";
 
 const MyBookingList: React.FC = () => {
     const [bookings, setBookings] = useState<BookingWidget[]>([]);

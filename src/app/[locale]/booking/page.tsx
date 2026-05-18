@@ -1,4 +1,4 @@
-import BookingHarvesterList from "@/components/Booking/BookingHarversterList";
+import BookingHarvesterList from "@/components/Booking/BookingHarvesterList";
 
 export default function BookingPage(){
     return(
