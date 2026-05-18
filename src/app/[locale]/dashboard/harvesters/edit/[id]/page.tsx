@@ -1,4 +1,5 @@
-import AddEditHarvester from "@/components/Owner/AddEditeHarvester";
+import AddEditHarvester from "@/components/Harvester/AddEdite/AddEditHarvester";
+
 
 export default async function EditHarvesterPage({
   params,
