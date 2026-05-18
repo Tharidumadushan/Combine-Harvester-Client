@@ -66,6 +66,7 @@ function resolveTheme(code: number, isDay: boolean): WeatherTheme {
 const WeatherWidget: React.FC = () => {
   const { user } = useAuth();
   const city = user?.UserProfile?.city;
+  console.log(user)
 
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [error, setError]     = useState<string | null>(null);
