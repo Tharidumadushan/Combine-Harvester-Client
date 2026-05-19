@@ -62,7 +62,7 @@ const UserProfileInfo: React.FC<Props>= ({userData}) => {
           <div className="sm:col-span-2">
             <p className="text-xs uppercase text-gray-400 font-semibold">Address</p>
             <p className="text-gray-800 font-medium">
-              {userData?.UserProfile.address}
+              {userData?.UserProfile.address_line1},{userData?.UserProfile.address_line2},{userData?.UserProfile.city}
             </p>
           </div>
 

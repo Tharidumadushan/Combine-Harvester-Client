@@ -1,6 +1,5 @@
 // src/i18n.ts
 import { getRequestConfig } from 'next-intl/server';
-import {cookies} from 'next/headers';
 
 export default getRequestConfig(async ({ requestLocale }) => {
   // requestLocale reads the [locale] segment from the URL automatically

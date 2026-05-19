@@ -38,13 +38,15 @@ function isMultiDay(sv: string, ev: string) {
 // ─── Booking status badge styles ──────────────────────────────────────────────
 
 const BOOKING_STATUS_STYLES: Record<BookingStatus, { bg: string; text: string; label: string }> = {
-  REQUESTED:          { bg: "bg-amber-50",  text: "text-amber-700",  label: "Booking requested"  },
-  CONFIRMED:          { bg: "bg-[#EAF3DE]", text: "text-[#27500A]",  label: "Confirmed"           },
-  IN_PROGRESS:        { bg: "bg-blue-50",   text: "text-blue-700",   label: "In progress"         },
-  COMPLETED:          { bg: "bg-[#EAF3DE]", text: "text-[#173404]",  label: "Completed"           },
-  REJECTED:           { bg: "bg-red-50",    text: "text-red-700",    label: "Rejected"            },
-  CANCELLED_BY_FARMER:{ bg: "bg-gray-100",  text: "text-gray-500",   label: "Cancelled"           },
-  CANCELLED_BY_OWNER: { bg: "bg-gray-100",  text: "text-gray-500",   label: "Cancelled by owner"  },
+  REQUESTED: { bg: "bg-amber-50", text: "text-amber-700", label: "Booking requested" },
+  CONFIRMED: { bg: "bg-[#EAF3DE]", text: "text-[#27500A]", label: "Confirmed" },
+  IN_PROGRESS: { bg: "bg-blue-50", text: "text-blue-700", label: "In progress" },
+  COMPLETED: { bg: "bg-[#EAF3DE]", text: "text-[#173404]", label: "Completed" },
+  REJECTED: { bg: "bg-red-50", text: "text-red-700", label: "Rejected" },
+  CANCELLED_BY_FARMER: { bg: "bg-gray-100", text: "text-gray-500", label: "Cancelled" },
+  CANCELLED_BY_OWNER: { bg: "bg-gray-100", text: "text-gray-500", label: "Cancelled by owner" },
+  CANCELLATION_REQUESTED: {bg: "bg-amber-50", text: "text-amber-700", label: "Cancellation Requested"},
+  CANCELLATION_APPROVED: {bg: "bg-[#EAF3DE]", text: "text-[#27500A]", label: "Cancellation Approved"}
 };
 
 // ─── Booking info strip ───────────────────────────────────────────────────────
