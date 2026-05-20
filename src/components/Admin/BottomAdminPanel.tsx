@@ -1,63 +1,78 @@
-import { useRouter } from 'next/navigation';
-import { User } from "@/types/userData"
-import { Activity, BookText, Database, Map, Search, ShieldAlert, Users } from "lucide-react";
-import { ActionTile } from '../Dashboards/Common/ActionTile';
+'use client';
 
-interface Props {
-    user: User
+import { useRouter } from 'next/navigation';
+import {
+  Users, Map, Tractor, BookText,
+  Image, BarChart2, Settings,
+} from 'lucide-react';
+
+interface ManagementAction {
+  label:   string;
+  sub:     string;
+  icon:    React.ElementType;
+  iconBg:  string;
+  iconColor: string;
+  href:    string;
 }
+
+const ACTIONS: ManagementAction[] = [
+  {
+    label: 'User management',     sub: 'View & manage all users',
+    icon: Users,  iconBg: 'bg-[#EAF3DE]', iconColor: 'text-[#3B6D11]',
+    href: '/en/admin/userList',
+  },
+  {
+    label: 'Harvester management', sub: 'Fleet overview & control',
+    icon: Tractor, iconBg: 'bg-blue-50', iconColor: 'text-blue-600',
+    href: '/en/admin/harvesterList',
+  },
+  {
+    label: 'Field management',     sub: 'All registered paddy fields',
+    icon: Map,    iconBg: 'bg-[#EAF3DE]', iconColor: 'text-[#3B6D11]',
+    href: '/en/admin/FieldList',
+  },
+  {
+    label: 'Booking management',   sub: 'All system bookings',
+    icon: BookText, iconBg: 'bg-amber-50', iconColor: 'text-amber-600',
+    href: '/en/booking/mybookings',
+  },
+  {
+    label: 'Data analysis',        sub: 'Reports & business insights',
+    icon: BarChart2, iconBg: 'bg-[#EAF3DE]', iconColor: 'text-[#3B6D11]',
+    href: '/en/admin/reports',
+  },
+  {
+    label: 'System reports',       sub: 'MIS & system settings',
+    icon: Settings, iconBg: 'bg-gray-100', iconColor: 'text-gray-500',
+    href: '/en/admin/mis',
+  },
+];
 
 const BottomAdminPanel: React.FC = () => {
-    const router = useRouter();
+  const router = useRouter();
 
-    return(
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                      {/* 1. Field Management Tile */}
-                      <ActionTile
-                        title="User Management"
-                        description="Draw your field on Google Maps to calculate acreage and save GPS coordinates."
-                        icon={Users}
-                        colorClass="bg-green-100 text-green-700"
-                        onClick={() => router.push('/en/admin/userList')}
-                      />
-        
-                      {/* 1. Field Management Tile */}
-                      <ActionTile
-                        title="Field Management"
-                        description="Draw your field on Google Maps to calculate acreage and save GPS coordinates."
-                        icon={Map}
-                        colorClass="bg-green-100 text-green-700"
-                        onClick={() => router.push('/en/admin/FieldList')}
-                      />
-        
-                      {/* 2. Harvester Search Tile */}
-                      <ActionTile
-                        title="Harvester Management"
-                        description="Filter by District and price to book a machine for your specific time slot."
-                        icon={Search}
-                        colorClass="bg-blue-100 text-blue-700"
-                        onClick={() => router.push('/en/admin/harvesterList')}
-                      />
-        
-        
-                      {/* 3. My Bookings Tile */}
-                      <ActionTile
-                        title="Booking Management"
-                        description="Track status (Confirmed/Rejected) and manage your active schedule."
-                        icon={BookText}
-                        colorClass="bg-amber-100 text-amber-700"
-                        onClick={() => router.push('/en/booking/mybookings')}
-                      />
-
-                      <ActionTile
-                        title="Image Management"
-                        description="Add / Edite or Remove Images"
-                        icon={BookText}
-                        colorClass="bg-amber-100 text-amber-700"
-                        onClick={() => router.push('/en/booking/mybookings')}
-                      />
-                    </div>
-    )
-}
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      {ACTIONS.map((action) => {
+        const Icon = action.icon;
+        return (
+          <button
+            key={action.label}
+            onClick={() => router.push(action.href)}
+            className="flex items-center gap-3 bg-white border border-gray-100 rounded-2xl p-4 text-left shadow-sm hover:shadow-md hover:border-gray-200 transition-all group"
+          >
+            <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${action.iconBg} group-hover:scale-110 transition-transform`}>
+              <Icon size={16} className={action.iconColor} />
+            </div>
+            <div>
+              <p className="text-xs font-medium text-gray-900">{action.label}</p>
+              <p className="text-[10px] text-gray-400 mt-0.5">{action.sub}</p>
+            </div>
+          </button>
+        );
+      })}
+    </div>
+  );
+};
 
 export default BottomAdminPanel;
