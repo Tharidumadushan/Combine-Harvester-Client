@@ -32,6 +32,17 @@ export interface UserManagementResponse {
   UserProfile: UserProfile;
 }
 
+export interface AdminUserManagementResponse {
+  is_active: boolean;
+  created_at: string;
+  user_id:string;
+  email: string;
+  phone_number: string;
+  role: UserRole;
+  language_preference: string;
+  UserProfile: UserProfile;
+}
+
 export interface User {
   id: string; // UUID [cite: 84]
   email: string;
