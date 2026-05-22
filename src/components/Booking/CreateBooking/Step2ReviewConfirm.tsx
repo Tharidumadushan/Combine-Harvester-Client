@@ -45,7 +45,7 @@ function buildBreakdown(harvester: Props["harvester"], selection: BookingSelecti
       ],
     };
   } else {
-    const hrs = area / (harvester.capacity ?? 1);
+    const hrs = area / (Number(harvester.capacity) || 1);
     const base = rate * hrs;
     return {
       base,

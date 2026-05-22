@@ -83,7 +83,7 @@ const BookingHarvesterList: React.FC = () => {
       h.HarvesterPricings?.some((p) => Number(p.price_per_unit) <= filters.maxPrice!);
 
     const matchesCapacity =
-      filters.minCapacity === 0 || h.capacity >= filters.minCapacity;
+  filters.minCapacity === 0 || (h.capacity !== null && Number(h.capacity) >= filters.minCapacity);
 
     const matchesDate =
       !filters.selectedDate ||

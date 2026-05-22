@@ -1,13 +1,13 @@
 // ─── Enums ────────────────────────────────────────────────────────────────────
 
 export type BookingStatus =
-    | 'REQUESTED'
-    | 'CONFIRMED'
-    | 'REJECTED'
-    | 'CANCELLED_BY_FARMER'
-    | 'CANCELLED_BY_OWNER'
-    | 'IN_PROGRESS'
-    | 'COMPLETED';
+  | 'REQUESTED'
+  | 'CONFIRMED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED'
+  | 'REJECTED'
+  | 'CANCELLED_BY_FARMER'
+  | 'CANCELLED_BY_OWNER';
 
 export type ReportPeriod = 'day' | 'week' | 'month' | 'quarter' | 'year';
 
@@ -58,7 +58,7 @@ export interface BookingVolumeFilters {
 
 // ─── Chart pivot shape ────────────────────────────────────────────────────────
 
-export interface ChartDataPoint {
+export interface ChartDataPoin {
     label:              string;   // Formatted period label for X-axis
     rawPeriod:          string;   // Original ISO string for sorting
     REQUESTED:          number;
@@ -69,4 +69,20 @@ export interface ChartDataPoint {
     IN_PROGRESS:        number;
     COMPLETED:          number;
     total:              number;
+}
+
+export interface ChartDataPoint {
+  label:    string;
+  rawPeriod: string;
+  total:    number;
+  // Explicit status fields
+  REQUESTED:           number;
+  CONFIRMED:           number;
+  IN_PROGRESS:         number;
+  COMPLETED:           number;
+  REJECTED:            number;
+  CANCELLED_BY_FARMER: number;
+  CANCELLED_BY_OWNER:  number;
+  // Index signature — allows dynamic key access without casting
+  [key: string]: number | string;
 }

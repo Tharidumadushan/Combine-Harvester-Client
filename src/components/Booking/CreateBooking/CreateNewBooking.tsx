@@ -64,7 +64,7 @@ const CreateNewBooking: React.FC<Props> = ({ HarvesterId }) => {
       const rate = parseFloat(pricing.price_per_unit);
       const base = selection.pricingType === "PER_AREA"
         ? rate * area
-        : rate * (area / (harvester.capacity ?? 1));
+        : rate * (area / (Number(harvester.capacity) || 1));
       const addlTotal = ADDITIONAL_CHARGES.reduce((s, a) => s + a.amount, 0);
 
       const res = await api.post("/bookings", {

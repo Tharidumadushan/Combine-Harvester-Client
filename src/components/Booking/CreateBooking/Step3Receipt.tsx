@@ -26,7 +26,7 @@ const Step3Receipt: React.FC<Props> = ({harvester, selection, additionalCharges,
   const pricing = harvester.HarvesterPricings?.find((p) => p.rate_type === selection.pricingType);
   const rate = parseFloat(pricing?.price_per_unit ?? "0");
   const area = Number(selection.field!.calculated_area_acres);
-  const base = selection.pricingType === "PER_AREA"? rate * area: rate * (area / (harvester.capacity ?? 1));
+  const base = selection.pricingType === "PER_AREA"? rate * area: rate * (area / (Number(harvester.capacity) || 0));
   const addlTotal = additionalCharges.reduce((s, a) => s + a.amount, 0);
   const grand = base + addlTotal;
   const sv = selection.slot!.availability_range[0].value;
