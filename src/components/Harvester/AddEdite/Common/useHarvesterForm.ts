@@ -111,7 +111,7 @@ export function useHarvesterForm(harvesterId?: string, isEdit = false) {
       });
     } catch {
       toast.error("Failed to load machine data");
-      router.push("/en/dashboard/harvesters");
+      router.back();
     } finally {
       setLoading(false);
     }
@@ -144,7 +144,7 @@ export function useHarvesterForm(harvesterId?: string, isEdit = false) {
         await api.post("/harvesters", form);
         toast.success("Harvester added to fleet!");
       }
-      router.push("/en/dashboard/harvesters");
+      router.back();
       router.refresh();
     } catch {
       toast.error("Operation failed. Please try again.");

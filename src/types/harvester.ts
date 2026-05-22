@@ -3,6 +3,7 @@ import { Booking } from "./booking";
 export type RateType = 'PER_AREA' | 'PER_HOUR'; // Supported pricing models [cite: 215, 743]
 
 export interface HarvesterPricing {
+  is_active: unknown;
   pricing_id: string;
   harvester_id: string;
   rate_type: RateType;
@@ -43,6 +44,9 @@ export interface AutoSplitParams {
 }
 
 export interface Harvester {
+  home_location(home_location: any): unknown;
+  current_location(current_location: any): unknown;
+  location_updated_at: { lat: number; lng: number; } | null;
 
   // PRIMARY INFO
   harvester_name: string;
