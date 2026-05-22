@@ -1,6 +1,6 @@
 import { User } from "@/types/userData"
 import { Settings, Users } from "lucide-react";
-import { ActionTile } from "../Dashboards/Common/ActionTile";
+import { ActionTile } from "../../Dashboards/Common/ActionTile";
 import { useRouter } from 'next/navigation';
 
 interface Props {

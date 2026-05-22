@@ -12,7 +12,7 @@ const Header: React.FC = () => {
   }
 
   return (
-    <header className="border-b border-gray-200 px-6 py-2 flex justify-between items-center bg-opacity-50 " style={style}>
+    <header className="border-b border-gray-200 px-6 flex justify-between items-center bg-opacity-50 " style={style}>
       <HeaderImage />
       <div className="flex items-center gap-4">
         <UserMenu />

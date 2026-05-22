@@ -7,13 +7,14 @@ const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white border-t border-gray-200 pt-3 pb-3" style={{ 
+    <footer className="bg-white border-t border-gray-200 h-15 pt-3 pb-3" style={{ 
           backgroundImage: 'url("/footer-bg-01.jpeg")',
           backgroundPosition: 'bottom',
           backgroundSize:700
         }}>
+        
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           
           {/* Column 1: Project Info */}
           {/* <div>
@@ -69,19 +70,19 @@ const Footer: React.FC = () => {
               </p>
             </div>
           </div> */}
-        </div>
+        {/* </div> */} 
 
         {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center m-8">
+        {/* <div className="mt-8 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center m-8">
           {/* <p className="text-xs text-gray-400">
             &copy; {currentYear} V.G.S.T.M Samarasinghe (2023/MIT/066). All rights reserved.
           </p> */}
-          <div className="mt-4 md:mt-0">
+          {/* <div className="mt-4 md:mt-0"> */}
             {/* <p className="text-xs text-gray-400 italic">
               Supervised by Prof. K. P. Hewagamage - UCSC
             </p> */}
-          </div>
-        </div>
+          {/* </div> */}
+        {/* </div> */} 
       </div>
     </footer>
   );

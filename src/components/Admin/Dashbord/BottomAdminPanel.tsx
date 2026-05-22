@@ -19,7 +19,7 @@ const ACTIONS: ManagementAction[] = [
   {
     label: 'User management',     sub: 'View & manage all users',
     icon: Users,  iconBg: 'bg-[#EAF3DE]', iconColor: 'text-[#3B6D11]',
-    href: '/en/admin/userList',
+    href: '/en/admin/UserManagement',
   },
   {
     label: 'Harvester management', sub: 'Fleet overview & control',
