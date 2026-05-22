@@ -11,4 +11,18 @@ export interface Field {
   field_polygon: GeoJSONPolygon;
   created_at: string;
   updated_at: string;
+  farmer?: FieldFarmer; // included when fetched by admin
+}
+
+// Used in Admin Field management
+export interface FieldFarmer {
+  email:        string;
+  phone_number: string;
+  role:         string;
+  UserProfile: {
+    first_name:    string;
+    last_name:     string;
+    business_name: string | null;
+    city:          string | null;
+  };
 }
